@@ -16,6 +16,7 @@
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="preload" as="image" href="images/chien-caresse.jpg" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="effects.css">
 </head>
 <body class="grain-moderate paw-bg site-v2">
 
@@ -84,9 +85,36 @@
   </div>
 </section>
 
+<div class="fx-marquee" aria-hidden="true">
+  <div class="fx-marquee-track">
+    <div class="fx-marquee-set"><span>Protéger</span><i></i><span>Combattre</span><i></i><span>Sauver</span><i></i></div>
+  </div>
+</div>
+
+<section class="fx-dogs" id="fx-dogs" aria-labelledby="fx-dogs-title" hidden>
+  <div class="hv2-wrap">
+    <div class="fx-dogs-top">
+      <div class="hv2-head">
+        <p class="fx-eyebrow">À adopter</p>
+        <h2 class="hv2-h2" id="fx-dogs-title">Ils attendent une famille</h2>
+        <p class="hv2-sub"><span class="fx-count" data-decimals="0"></span><span class="fx-count-label"></span> Un regard suffit parfois pour que tout change.</p>
+      </div>
+      <div class="fx-dogs-nav">
+        <button type="button" class="fx-circle fx-dogs-prev" aria-label="Chiens précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="fx-circle fx-dogs-next" aria-label="Chiens suivants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="fx-dogs-track" tabindex="0" role="region" aria-label="Chiens de l'association, faites défiler"></div>
+  <div class="hv2-wrap fx-dogs-cta">
+    <a href="nos-chiens.html" class="hv2-btn is-solid">Voir tous les chiens</a>
+  </div>
+</section>
+
 <section class="hv2-section">
   <div class="hv2-wrap">
     <div class="hv2-head">
+      <p class="fx-eyebrow">Notre mission</p>
       <h2 class="hv2-h2">Ce que nous construisons</h2>
       <p class="hv2-sub">Un endroit pensé autrement, pour les chiens comme pour les humains qui gravitent autour d'eux.</p>
     </div>
@@ -123,11 +151,11 @@
   <div class="hv2-wrap">
     <div class="hv2-facts-grid">
       <div class="hv2-fact">
-        <p class="hv2-fact-num">1,5 ha</p>
+        <p class="hv2-fact-num" data-count="1.5" data-decimals="1" data-suffix=" ha">1,5 ha</p>
         <p class="hv2-fact-text">de nature préservée à Plougonver, dans les Côtes-d'Armor</p>
       </div>
       <div class="hv2-fact">
-        <p class="hv2-fact-num">2 missions</p>
+        <p class="hv2-fact-num" data-count="2" data-suffix=" missions">2 missions</p>
         <p class="hv2-fact-text">sauver et soigner des chiens, accueillir des bénévoles</p>
       </div>
       <div class="hv2-fact">
@@ -138,15 +166,48 @@
   </div>
 </section>
 
+<section class="hv2-section" aria-labelledby="parcours-title">
+  <div class="hv2-wrap">
+    <div class="hv2-head">
+      <p class="fx-eyebrow">Du sauvetage à l'adoption</p>
+      <h2 class="hv2-h2" id="parcours-title">Le parcours d'un chien</h2>
+      <p class="hv2-sub">De la dernière chance à la première nuit chez lui, voici comment les choses se passent.</p>
+    </div>
+    <ol class="fx-steps">
+      <li class="fx-step">
+        <span class="fx-step-num" aria-hidden="true">01</span>
+        <h3>Sauvé</h3>
+        <p>Beaucoup arrivent de fourrières roumaines où ils étaient en danger. Nous les sortons de là.</p>
+      </li>
+      <li class="fx-step">
+        <span class="fx-step-num" aria-hidden="true">02</span>
+        <h3>Soigné</h3>
+        <p>En Bretagne, ils reprennent des forces et retrouvent peu à peu confiance en l'humain, à leur rythme.</p>
+      </li>
+      <li class="fx-step">
+        <span class="fx-step-num" aria-hidden="true">03</span>
+        <h3>Accueilli</h3>
+        <p>Sur le terrain de Plougonver ou chez une famille d'accueil, le temps qu'il faut.</p>
+      </li>
+      <li class="fx-step">
+        <span class="fx-step-num" aria-hidden="true">04</span>
+        <h3>Adopté</h3>
+        <p>On fait connaissance, puis il rentre enfin chez lui, partout en France et en Belgique.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <section class="hv2-section">
   <div class="hv2-wrap hv2-story-grid">
     <img class="hv2-story-photo" src="images/chien-portrait.jpg" alt="Portrait d'un chien de l'association, poil broussailleux" loading="lazy">
     <div class="hv2-story-text">
+      <p class="fx-eyebrow">Pourquoi nous le faisons</p>
       <h2 class="hv2-h2">Notre histoire</h2>
-      <p class="hv2-story-lines">Nous savons très bien que nous ne sauverons pas tous les chiens.<br>
-        Nous ne réparerons pas toutes les injustices.<br>
-        Nous ne changerons pas le monde entier.</p>
-      <p class="hv2-story-key">Mais si nous pouvons changer entièrement le monde de ceux qui passeront par ici… alors ça vaut la peine d'essayer.</p>
+      <p class="hv2-story-lines"><span class="fx-line">Nous savons très bien que nous ne sauverons pas tous les chiens.</span>
+        <span class="fx-line">Nous ne réparerons pas toutes les injustices.</span>
+        <span class="fx-line">Nous ne changerons pas le monde entier.</span></p>
+      <p class="hv2-story-key">Mais si nous pouvons <mark class="fx-mark">changer entièrement le monde de ceux qui passeront par ici</mark>… alors ça vaut la peine d'essayer.</p>
       <a href="notre-histoire.html" class="hv2-btn is-ghost is-dark">Lire notre histoire complète</a>
     </div>
   </div>
@@ -155,6 +216,7 @@
 <section class="hv2-section hv2-section-tight">
   <div class="hv2-wrap">
     <div class="hv2-head">
+      <p class="fx-eyebrow">Sur le terrain</p>
       <h2 class="hv2-h2">En ce moment sur le terrain</h2>
       <p class="hv2-sub">Le projet avance chantier après chantier, venez voir où ça en est.</p>
     </div>
@@ -164,8 +226,8 @@
         <figcaption>Aménagement du jardin</figcaption>
       </figure>
       <figure>
-        <img src="images/chantier-renovation.jpg" alt="Rénovation d'une dépendance" loading="lazy">
-        <figcaption>Rénovation des dépendances</figcaption>
+        <img src="images/chantier-poteaux.jpg" alt="Des bénévoles installant des poteaux" loading="lazy">
+        <figcaption>Pose des poteaux</figcaption>
       </figure>
       <figure>
         <img src="images/chien-jouet.jpg" alt="Un chien de l'association avec son jouet" loading="lazy" style="object-position: center 62%;">
@@ -187,6 +249,7 @@
 <section class="find-us hv2-find">
   <div class="hv2-wrap">
     <div class="hv2-head">
+      <p class="fx-eyebrow">Venir nous voir</p>
       <h2 class="hv2-h2">Nous trouver</h2>
     </div>
     <div class="contact-grid">
@@ -262,5 +325,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="effects.js"></script>
 </body>
 </html>

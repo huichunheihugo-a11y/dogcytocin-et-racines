@@ -269,6 +269,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const article = document.createElement('article');
       article.className = 'dog-card fade-in visible';
       article.dataset.status = dog.status;
+      // Ancre pour les liens directs (carrousel de l'accueil : nos-chiens.html#chien-12).
+      article.id = 'chien-' + dog.id;
 
       const photo = document.createElement('div');
       photo.className = 'dog-photo';
@@ -381,6 +383,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         data.dogs.forEach((dog) => dogsGrid.appendChild(renderDogCard(dog)));
         wireDogFilters();
+
+        // Lien direct vers une fiche (#chien-12) : on y descend et un anneau la signale un instant.
+        const linked = /^#chien-\d+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+        if (linked) {
+          setTimeout(() => {
+            linked.scrollIntoView({ block: 'center' });
+            linked.classList.add('is-linked');
+          }, 80);
+        }
 
         // N'affiche le lien "Voir en detail" que pour les descriptions qui debordent vraiment.
         // Re-mesure une fois les polices chargees (sinon la police de secours, plus large, fait
