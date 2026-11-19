@@ -98,7 +98,7 @@
     '.hv2-head', '.hv2-tile', '.hv2-card', '.hv2-fact', '.hv2-story-text', '.hv2-story-photo',
     '.hv2-gallery figure', '.hv2-more', '.hv2-find .contact-location', '.hv2-find .map-frame',
     '.hv2-cta', '.fx-step', '.fx-dogs-top', '.fx-dogs-cta',
-    '.hm-act', '.hm-card', '.hm-news-top', '.hm-news-card', '.hm-faq details', '.hm-final-card',
+    '.hx-icon-col', '.hx-split-card', '.hx-split-photo', '.hx-card', '.hx-band .hv2-wrap', '.hx-head', '.hx-follow-bar .hv2-wrap', '.hx-photos figure', '.hx-faq details', '.hx-find-info', '.hx-final .hv2-wrap', '.hm-news-top', '.hm-news-card',
     '.who-we-are', '.feature-split-text', '.feature-split-media', '.support-item',
     '.fundraiser-box', '.form-card', '.contact-method', '.section-intro', '.fade-in',
   ].join(',');
@@ -246,7 +246,7 @@
   };
 
   const setupGallery = () => {
-    doc.querySelectorAll('.hv2-gallery').forEach((gallery) => {
+    doc.querySelectorAll('.hv2-gallery, .hx-photos').forEach((gallery) => {
       const figures = Array.from(gallery.querySelectorAll('figure'));
       const items = figures.map((fig) => {
         const img = fig.querySelector('img');
@@ -392,10 +392,10 @@
         }
 
         // Pastille du hero : meme chiffre que le carrousel, affichee seulement si les donnees sont la.
-        const chip = doc.querySelector('.hm-live');
+        const chip = doc.querySelector('.hx-live');
         if (chip && waiting > 0) {
           chip.querySelector('b').textContent = String(waiting);
-          chip.querySelector('.hm-live-label').textContent = waiting > 1 ? 'chiens attendent une famille' : 'chien attend une famille';
+          chip.querySelector('.hx-live-label').textContent = waiting > 1 ? 'chiens attendent une famille' : 'chien attend une famille';
           chip.hidden = false;
         }
 

@@ -41,7 +41,7 @@
 }
 </script>
 </head>
-<body class="grain-moderate paw-bg site-v2">
+<body class="grain-moderate paw-bg site-v2 hx">
 
 <header class="site-header">
   <div class="container">
@@ -67,59 +67,64 @@
 
 <main>
 
-<section class="hm-hero" aria-labelledby="hm-title">
+<section class="hx-hero" aria-labelledby="hx-title">
+  <div class="hx-hero-photo">
+    <img src="images/chien-caresse.jpg" width="900" height="750" alt="Un chien se laisse caresser, la main d'une personne posée sur sa tête" fetchpriority="high">
+  </div>
+  <div class="hx-hero-inner">
+    <h1 class="hx-h1" id="hx-title">
+      <span class="hv2-orn" aria-hidden="true"></span>
+      <span class="hx-kicker">Association de protection animale en Bretagne</span>
+      <span class="hx-quote">« Si j'attends d'être prête, certains d'entre eux ne seront plus là »</span>
+      <span class="hx-sign">La fondatrice de Dogcytocin et Racines</span>
+    </h1>
+    <div class="hx-actions">
+      <a href="nos-chiens.html" class="hx-btn is-caramel">Voir les chiens à adopter</a>
+      <a href="notre-histoire.html" class="hx-btn is-line">Notre histoire</a>
+    </div>
+  </div>
+  <p class="hx-live" hidden><span class="hx-dot" aria-hidden="true"></span><span><b></b> <span class="hx-live-label"></span></span></p>
+</section>
+
+<section class="hx-band">
   <div class="hv2-wrap">
-    <div class="hm-hero-copy">
-      <h1 class="hm-h1" id="hm-title">
-        <span class="hv2-orn" aria-hidden="true"></span>
-        <span class="hm-kicker">Association de protection animale en Bretagne</span>
-        <span class="hm-quote">« Si j'attends d'être prête, certains d'entre eux ne seront plus là »</span>
-        <span class="hm-sign">La fondatrice de Dogcytocin et Racines</span>
-      </h1>
-      <div class="hm-actions">
-        <a href="nos-chiens.html" class="hv2-btn is-fill">Voir les chiens à adopter</a>
-        <a href="notre-histoire.html" class="hv2-btn is-ghost is-dark">Notre histoire</a>
-      </div>
-    </div>
+    <h2>Bienvenue chez Dogcytocin et Racines</h2>
+    <p>Une association de protection animale en Bretagne, où sauvetage, nature et lien humain se retrouvent.</p>
+  </div>
+</section>
 
-    <div class="hm-strip">
-      <div class="hm-badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <defs><path id="hm-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
-          <g class="hm-ring"><text><textPath href="#hm-circle" textLength="278" lengthAdjust="spacing">PROTÉGER · COMBATTRE · SAUVER · </textPath></text></g>
-          <g class="hm-paw" transform="translate(42 42) scale(1.5)"><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></g>
-        </svg>
-      </div>
-      <p class="hm-live" hidden><span class="hm-dot" aria-hidden="true"></span><span><b></b> <span class="hm-live-label"></span></span></p>
-      <figure class="hm-print" style="--ar: 0.5625; --r: -1.4deg;">
-        <img src="images/chien-fourriere.jpg" width="675" height="1200" alt="Un chien derrière les barreaux de son box, le regard tourné vers l'objectif">
-      </figure>
-      <figure class="hm-print" style="--ar: 1.2; --r: 1deg;">
-        <img src="images/chien-caresse.jpg" width="900" height="750" alt="Un chien se laisse caresser, la main d'une personne posée sur sa tête" fetchpriority="high">
-      </figure>
-      <figure class="hm-print" style="--ar: 0.5625; --r: -1deg;">
-        <img src="images/chien-attentif.jpg" width="675" height="1200" alt="Un chien debout près d'un mur de parpaings, l'air vigilant">
-      </figure>
-      <figure class="hm-print" style="--ar: 0.5633; --r: 1.4deg;">
-        <img src="images/chien-assis.jpg" width="676" height="1200" alt="Un chien assis sur la terre, le regard tourné vers l'objectif">
-      </figure>
+<section class="hx-icons" aria-label="Agir avec nous">
+  <div class="hv2-wrap">
+    <div class="hx-icons-grid">
+      <a class="hx-icon-col" href="nos-chiens.html">
+        <span class="hx-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span>
+        <h3>Adopter un chien</h3>
+        <p>Rencontrer ceux qui attendent une famille.</p>
+        <span class="hx-more">Voir les chiens</span>
+      </a>
+      <a class="hx-icon-col" href="famille-accueil.html">
+        <span class="hx-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M9 20v-6h6v6'/></svg></span>
+        <h3>Devenir famille d'accueil</h3>
+        <p>Accueillir un chien le temps qu'il trouve sa place.</p>
+        <span class="hx-more">En savoir plus</span>
+      </a>
+      <a class="hx-icon-col" href="devenir-benevole.html">
+        <span class="hx-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><circle cx='9' cy='8' r='3'/><path d='M2.5 20c0-3.6 3.3-6.3 6.5-6.3s6.5 2.7 6.5 6.3'/><circle cx='17.5' cy='9' r='2.3'/><path d='M15.8 13.9c2.7.6 4.9 2.7 4.9 6.1'/></svg></span>
+        <h3>Devenir bénévole</h3>
+        <p>Se rendre utile, à son propre rythme.</p>
+        <span class="hx-more">En savoir plus</span>
+      </a>
     </div>
-
-    <ul class="hm-trust">
-      <li><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z'/><circle cx='12' cy='10' r='2.5'/></svg>1,5 hectare à Plougonver</li>
-      <li><svg viewBox='0 0 24 24' aria-hidden="true"><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg>Chiens sauvés de Roumanie</li>
-      <li><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/></svg>Adoption en France et en Belgique</li>
-    </ul>
   </div>
 </section>
 
 <section class="fx-dogs" id="fx-dogs" aria-labelledby="fx-dogs-title" hidden>
   <div class="hv2-wrap">
     <div class="fx-dogs-top">
-      <div class="hv2-head">
-        <p class="fx-eyebrow">À adopter</p>
-        <h2 class="hv2-h2" id="fx-dogs-title">Ils attendent une famille</h2>
-        <p class="hv2-sub"><span class="fx-count" data-decimals="0"></span><span class="fx-count-label"></span> Un regard suffit parfois pour que tout change.</p>
+      <div class="hx-head">
+        <p class="hx-label">À adopter</p>
+        <h2 class="hx-h2" id="fx-dogs-title">Ils attendent une famille</h2>
+        <p class="hx-sub"><span class="fx-count" data-decimals="0"></span><span class="fx-count-label"></span> Un regard suffit parfois pour que tout change.</p>
       </div>
       <div class="fx-dogs-nav">
         <button type="button" class="fx-circle fx-dogs-prev" aria-label="Chiens précédents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -129,95 +134,62 @@
   </div>
   <div class="fx-dogs-track" tabindex="0" role="region" aria-label="Chiens de l'association, faites défiler"></div>
   <div class="hv2-wrap fx-dogs-cta">
-    <a href="nos-chiens.html" class="hv2-btn is-solid">Voir tous les chiens</a>
+    <a href="nos-chiens.html" class="hx-btn is-ink">Voir tous les chiens</a>
   </div>
 </section>
 
-<section class="hv2-section" aria-labelledby="hm-act-title">
-  <div class="hv2-wrap">
-    <div class="hv2-head">
-      <p class="fx-eyebrow">Agir avec nous</p>
-      <h2 class="hv2-h2" id="hm-act-title">Chacun a sa façon d'aider</h2>
-      <p class="hv2-sub">Adopter n'est pas la seule porte d'entrée. Voici les quatre façons de rejoindre l'aventure.</p>
-    </div>
-    <div class="hm-act-grid">
-      <a class="hm-act is-dark" href="nos-chiens.html">
-        <span class="hm-act-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span>
-        <h3>Adopter un chien</h3>
-        <p>Rencontrer ceux qui attendent une famille</p>
-        <span class="hm-act-arrow" aria-hidden="true"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17L17 7M8 7h9v9'/></svg></span>
-      </a>
-      <a class="hm-act" href="famille-accueil.html">
-        <span class="hm-act-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M9 20v-6h6v6'/></svg></span>
-        <h3>Devenir famille d'accueil</h3>
-        <p>Accueillir un chien le temps qu'il trouve sa place</p>
-        <span class="hm-act-arrow" aria-hidden="true"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17L17 7M8 7h9v9'/></svg></span>
-      </a>
-      <a class="hm-act" href="devenir-benevole.html">
-        <span class="hm-act-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><circle cx='9' cy='8' r='3'/><path d='M2.5 20c0-3.6 3.3-6.3 6.5-6.3s6.5 2.7 6.5 6.3'/><circle cx='17.5' cy='9' r='2.3'/><path d='M15.8 13.9c2.7.6 4.9 2.7 4.9 6.1'/></svg></span>
-        <h3>Devenir bénévole</h3>
-        <p>Se rendre utile, à son propre rythme</p>
-        <span class="hm-act-arrow" aria-hidden="true"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17L17 7M8 7h9v9'/></svg></span>
-      </a>
-      <a class="hm-act is-caramel" href="nous-soutenir.html">
-        <span class="hm-act-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M12 21s-7.1-4.35-9.6-8.6C.6 8.4 3.1 5 6.6 5c2 0 3.5 1.2 5.4 3.4C13.9 6.2 15.4 5 17.4 5c3.5 0 6 3.4 4.2 7.4C19.1 16.65 12 21 12 21z'/></svg></span>
-        <h3>Faire un don</h3>
-        <p>Aider à soigner les chiens</p>
-        <span class="hm-act-arrow" aria-hidden="true"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 17L17 7M8 7h9v9'/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="hv2-section" aria-labelledby="hm-mission-title">
-  <div class="hv2-wrap">
-    <div class="hv2-head">
-      <p class="fx-eyebrow">Notre mission</p>
-      <h2 class="hv2-h2" id="hm-mission-title">Deux missions, un même lieu</h2>
-      <p class="hv2-sub">Un endroit pensé autrement, pour les chiens comme pour les humains qui gravitent autour d'eux.</p>
-    </div>
-    <div class="hm-bento">
-      <a class="hm-card is-wide" href="notre-histoire.html">
-        <span class="hm-card-photo"><img src="images/chien-soins.jpg" alt="Un chien mange dans sa gamelle en métal" loading="lazy" style="object-position: center 40%;"></span>
-        <span class="hm-card-body">
-          <h3>Sauver et soigner</h3>
-          <p>Des chiens abandonnés, oubliés ou condamnés ailleurs, à qui nous offrons du temps, de l'espace et une vraie seconde chance.</p>
-          <span class="hv2-card-more">En savoir plus</span>
-        </span>
-      </a>
-      <a class="hm-card is-side" href="devenir-benevole.html">
-        <span class="hm-card-photo"><img src="images/chantier-debroussaillage.jpg" alt="Des bénévoles manipulent des poteaux pour aménager le terrain" loading="lazy"></span>
-        <span class="hm-card-body">
-          <h3>Accueillir des humains</h3>
-          <p>Des bénévoles isolés ou en situation de handicap trouvent ici un endroit où se rendre utiles, entourés d'animaux et de nature.</p>
-          <span class="hv2-card-more">En savoir plus</span>
-        </span>
-      </a>
-      <div class="hm-card is-stat is-dark">
-        <p class="hm-stat-num" data-count="1.5" data-decimals="1" data-suffix=" ha">1,5 ha</p>
-        <p>de nature préservée à Plougonver, dans les Côtes-d'Armor</p>
+<section class="hx-split">
+  <div class="hx-split-photo"><img src="images/chien-portrait.jpg" alt="Portrait d'un chien de l'association, poil broussailleux" loading="lazy"></div>
+  <div class="hx-split-card">
+    <p class="hx-label">Notre mission</p>
+    <h2 class="hx-h2">Sauver et soigner</h2>
+    <p class="hx-text">Des chiens abandonnés, oubliés ou condamnés ailleurs, à qui nous offrons du temps, de l'espace et une vraie seconde chance.</p>
+    <div class="hx-facts">
+      <div>
+        <p class="hx-fact-num" data-count="1.5" data-decimals="1" data-suffix=" ha">1,5 ha</p>
+        <p class="hx-fact-text">de nature préservée à Plougonver, dans les Côtes-d'Armor</p>
       </div>
-      <div class="hm-card is-stat">
-        <p class="hm-stat-num">Roumanie</p>
-        <p>des chiens venus de la fourrière de Târgu Jiu, accueillis en Bretagne</p>
+      <div>
+        <p class="hx-fact-num">Roumanie</p>
+        <p class="hx-fact-text">des chiens venus de la fourrière de Târgu Jiu, accueillis en Bretagne</p>
       </div>
-      <a class="hm-card is-cta" href="nous-soutenir.html">
-        <span>
-          <h3>Faire pousser le projet</h3>
-          <p>Dons, matériel, temps ou compétences : chaque petit geste nous aide à construire quelque chose de beaucoup plus grand.</p>
-        </span>
-        <span class="hm-cta-btn">Nous soutenir</span>
-      </a>
     </div>
+    <a href="notre-histoire.html" class="hx-btn is-olive">En savoir plus</a>
   </div>
 </section>
 
-<section class="hv2-section" aria-labelledby="parcours-title">
+<section class="hx-split is-reverse">
+  <div class="hx-split-photo"><img src="images/chantier-debroussaillage.jpg" alt="Des bénévoles manipulent des poteaux pour aménager le terrain" loading="lazy"></div>
+  <div class="hx-split-card">
+    <p class="hx-label">Notre mission</p>
+    <h2 class="hx-h2">Accueillir des humains</h2>
+    <p class="hx-text">Des bénévoles isolés ou en situation de handicap trouvent ici un endroit où se rendre utiles, entourés d'animaux et de nature.</p>
+    <a href="devenir-benevole.html" class="hx-btn is-olive">Devenir bénévole</a>
+  </div>
+</section>
+
+<section class="hx-duo" aria-label="Soutenir et nous contacter">
+  <div class="hx-card is-caramel">
+    <img class="hx-card-art" src="images/chien-silhouette.jpg" alt="" loading="lazy">
+    <p class="hx-label">Soutenir</p>
+    <h2>Faire un don</h2>
+    <p class="hx-text">Dons, matériel, temps ou compétences : chaque petit geste nous aide à construire quelque chose de beaucoup plus grand.</p>
+    <a href="nous-soutenir.html" class="hx-btn is-ink">Nous soutenir</a>
+  </div>
+  <div class="hx-card is-olive">
+    <p class="hx-label">Une question ?</p>
+    <h2>Parlons-en</h2>
+    <p class="hx-text">Adoption, accueil, bénévolat : écrivez-nous, appelez-nous ou envoyez un message sur WhatsApp.</p>
+    <a href="contact.html" class="hx-btn is-line">Nous contacter</a>
+  </div>
+</section>
+
+<section class="hx-dark" aria-labelledby="parcours-title">
   <div class="hv2-wrap">
-    <div class="hv2-head">
-      <p class="fx-eyebrow">Du sauvetage à l'adoption</p>
-      <h2 class="hv2-h2" id="parcours-title">Le parcours d'un chien</h2>
-      <p class="hv2-sub">De la dernière chance à la première nuit chez lui, voici comment les choses se passent.</p>
+    <div class="hx-head">
+      <p class="hx-label">Du sauvetage à l'adoption</p>
+      <h2 class="hx-h2" id="parcours-title">Le parcours d'un chien</h2>
+      <p class="hx-sub">De la dernière chance à la première nuit chez lui, voici comment les choses se passent.</p>
     </div>
     <ol class="fx-steps">
       <li class="fx-step">
@@ -244,119 +216,101 @@
   </div>
 </section>
 
-<section class="hv2-section hm-news" id="hm-news" aria-labelledby="hm-news-title" hidden>
+<section class="hx-section">
+  <div class="hv2-wrap hv2-story-grid">
+    <img class="hv2-story-photo" src="images/chien-attentif.jpg" alt="Un chien debout près d'un mur de parpaings, l'air vigilant" loading="lazy" style="object-position: center 40%;">
+    <div class="hv2-story-text">
+      <p class="hx-label">Pourquoi nous le faisons</p>
+      <h2 class="hx-h2">Notre histoire</h2>
+      <p class="hv2-story-lines"><span class="fx-line">Nous savons très bien que nous ne sauverons pas tous les chiens.</span>
+        <span class="fx-line">Nous ne réparerons pas toutes les injustices.</span>
+        <span class="fx-line">Nous ne changerons pas le monde entier.</span></p>
+      <p class="hv2-story-key">Mais si nous pouvons <mark class="fx-mark">changer entièrement le monde de ceux qui passeront par ici</mark>… alors ça vaut la peine d'essayer.</p>
+      <a href="notre-histoire.html" class="hx-btn is-line-ink">Lire notre histoire complète</a>
+    </div>
+  </div>
+</section>
+
+<section class="hx-section hm-news" id="hm-news" aria-labelledby="hm-news-title" hidden>
   <div class="hv2-wrap">
     <div class="hm-news-top">
-      <div class="hv2-head">
-        <p class="fx-eyebrow">Du côté de l'association</p>
-        <h2 class="hv2-h2" id="hm-news-title">Dernières nouvelles</h2>
+      <div class="hx-head">
+        <p class="hx-label">Du côté de l'association</p>
+        <h2 class="hx-h2" id="hm-news-title">Dernières nouvelles</h2>
       </div>
-      <a href="actualites.html" class="hv2-btn is-ghost is-dark">Toutes les actualités</a>
+      <a href="actualites.html" class="hx-btn is-line-ink">Toutes les actualités</a>
     </div>
     <div class="hm-news-grid"></div>
   </div>
 </section>
 
-<section class="hv2-section">
-  <div class="hv2-wrap hv2-story-grid">
-    <img class="hv2-story-photo" src="images/chien-portrait.jpg" alt="Portrait d'un chien de l'association, poil broussailleux" loading="lazy">
-    <div class="hv2-story-text">
-      <p class="fx-eyebrow">Pourquoi nous le faisons</p>
-      <h2 class="hv2-h2">Notre histoire</h2>
-      <p class="hv2-story-lines"><span class="fx-line">Nous savons très bien que nous ne sauverons pas tous les chiens.</span>
-        <span class="fx-line">Nous ne réparerons pas toutes les injustices.</span>
-        <span class="fx-line">Nous ne changerons pas le monde entier.</span></p>
-      <p class="hv2-story-key">Mais si nous pouvons <mark class="fx-mark">changer entièrement le monde de ceux qui passeront par ici</mark>… alors ça vaut la peine d'essayer.</p>
-      <a href="notre-histoire.html" class="hv2-btn is-ghost is-dark">Lire notre histoire complète</a>
-    </div>
+<section class="hx-follow" aria-labelledby="hx-follow-title">
+  <div class="hv2-wrap hx-follow-head">
+    <p class="hx-label">Sur le terrain</p>
+    <h2 class="hx-h2" id="hx-follow-title">La vie de l'association, au quotidien</h2>
   </div>
-</section>
-
-<section class="hv2-section hv2-section-tight">
-  <div class="hv2-wrap">
-    <div class="hv2-head">
-      <p class="fx-eyebrow">Sur le terrain</p>
-      <h2 class="hv2-h2">En ce moment sur le terrain</h2>
-      <p class="hv2-sub">Le projet avance chantier après chantier, venez voir où ça en est.</p>
-    </div>
-    <div class="hv2-gallery">
-      <figure class="is-featured">
-        <img src="images/chantier-debroussaillage.jpg" alt="Aménagement du jardin" loading="lazy">
-        <figcaption>Aménagement du jardin</figcaption>
-      </figure>
-      <figure>
-        <img src="images/chantier-poteaux.jpg" alt="Des bénévoles installant des poteaux" loading="lazy">
-        <figcaption>Pose des poteaux</figcaption>
-      </figure>
-      <figure>
-        <img src="images/chien-jouet.jpg" alt="Un chien de l'association avec son jouet" loading="lazy" style="object-position: center 62%;">
-        <figcaption>Un peu de joie entre deux chantiers</figcaption>
-      </figure>
-      <figure>
-        <img src="images/chantier-cloture.jpg" alt="Des bénévoles installant une clôture" loading="lazy">
-        <figcaption>Travaux de construction</figcaption>
-      </figure>
-      <figure>
-        <img src="images/chiens-calins.jpg" alt="Un chien de l'association blotti au calme" loading="lazy" style="object-position: center 75%;">
-        <figcaption>Un moment de calme</figcaption>
-      </figure>
-    </div>
-    <p class="hv2-more"><a href="actualites.html" class="hv2-btn is-ghost is-dark">Voir toutes les actualités</a></p>
+  <div class="hx-photos">
+    <figure style="--ar: 1.3333;"><img src="images/chantier-poteaux.jpg" alt="Des bénévoles installant des poteaux" loading="lazy"><figcaption>Pose des poteaux</figcaption></figure>
+    <figure style="--ar: 0.5625;"><img src="images/chien-jouet.jpg" alt="Un chien de l'association près de sa gamelle rouge" loading="lazy"><figcaption>Un peu de joie entre deux chantiers</figcaption></figure>
+    <figure style="--ar: 1.3333;"><img src="images/chantier-debroussaillage.jpg" alt="Aménagement du jardin" loading="lazy"><figcaption>Aménagement du jardin</figcaption></figure>
+    <figure style="--ar: 0.5625;"><img src="images/chiens-calins.jpg" alt="Un chien de l'association blotti au calme" loading="lazy"><figcaption>Un moment de calme</figcaption></figure>
+    <figure style="--ar: 0.5625;"><img src="images/chien-promenade.jpg" alt="Un chien en laisse sur un chemin de terre" loading="lazy"><figcaption>À la promenade</figcaption></figure>
   </div>
-</section>
-
-<section class="hv2-section" aria-labelledby="hm-faq-title">
-  <div class="hv2-wrap hm-faq-grid">
-    <div class="hv2-head">
-      <p class="fx-eyebrow">On vous répond</p>
-      <h2 class="hv2-h2" id="hm-faq-title">Questions fréquentes</h2>
-      <p class="hv2-sub">Une autre question ? <a href="contact.html" style="text-decoration: underline; text-underline-offset: 3px;">Écrivez-nous</a>.</p>
-    </div>
-    <div class="hm-faq">
-        <details name="hm-faq"><summary>Où se trouvent les chiens ?</summary><p class="hm-faq-a">Sur notre terrain de 1,5 hectare à Plougonver (22810), dans les Côtes-d'Armor. Ils sont visibles dans le département 22 et adoptables partout en France et en Belgique.</p></details>
-        <details name="hm-faq"><summary>Comment adopter un chien ?</summary><p class="hm-faq-a">Ouvrez la fiche du chien qui vous touche, cliquez sur « Je suis intéressé(e) » et remplissez le formulaire. Votre candidature arrive directement à l'association.</p></details>
-        <details name="hm-faq"><summary>D'où viennent les chiens ?</summary><p class="hm-faq-a">Beaucoup ont été sauvés de fourrières en Roumanie, notamment celle de Târgu Jiu, avant de rejoindre la Bretagne.</p></details>
-        <details name="hm-faq"><summary>Je ne peux pas adopter, comment aider ?</summary><p class="hm-faq-a">Vous pouvez devenir famille d'accueil, bénévole, faire un don ou simplement partager nos publications. Chaque geste compte.</p></details>
-        <details name="hm-faq"><summary>L'association accueille aussi des humains ?</summary><p class="hm-faq-a">Oui. Des bénévoles isolés ou en situation de handicap trouvent ici un endroit où se rendre utiles, entourés d'animaux et de nature.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="find-us hv2-find">
-  <div class="hv2-wrap">
-    <div class="hv2-head">
-      <p class="fx-eyebrow">Venir nous voir</p>
-      <h2 class="hv2-h2">Nous trouver</h2>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-location is-map-companion">
-        <span class="icon"><svg viewBox='0 0 24 24' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></span>
-        <h3>1 Tachen Rignou, 22810 Plougonver</h3>
-        <p>En pleine campagne des Côtes-d'Armor, entre Callac et Guingamp, le lieu où tout ce que vous
-          voyez sur cette page prend racine.</p>
-        <div class="btn-row">
-          <a href="https://www.openstreetmap.org/?mlat=48.5008547&amp;mlon=-3.3676242#map=15/48.5008547/-3.3676242" target="_blank" rel="noopener" class="hv2-btn is-ghost is-dark">Voir en plein écran</a>
-        </div>
+  <div class="hx-follow-bar">
+    <div class="hv2-wrap">
+      <p>Suivez la vie du terrain</p>
+      <div class="hx-follow-actions">
+        <a href="https://www.facebook.com/profile.php?id=61591955473990" target="_blank" rel="noopener" class="hx-btn is-line">Facebook</a>
+        <a href="https://wa.me/33659120271" target="_blank" rel="noopener" class="hx-btn is-ink">WhatsApp</a>
       </div>
-      <div class="map-frame">
-        <iframe
+    </div>
+  </div>
+</section>
+
+<section class="hx-section" aria-labelledby="hx-faq-title">
+  <div class="hv2-wrap hx-faq-grid">
+    <div class="hx-head">
+      <p class="hx-label">On vous répond</p>
+      <h2 class="hx-h2" id="hx-faq-title">Questions fréquentes</h2>
+      <p class="hx-sub">Une autre question ? <a href="contact.html" style="text-decoration: underline; text-underline-offset: 3px;">Écrivez-nous</a>.</p>
+    </div>
+    <div class="hx-faq">
+        <details name="hx-faq"><summary>Où se trouvent les chiens ?</summary><p class="hx-faq-a">Sur notre terrain de 1,5 hectare à Plougonver (22810), dans les Côtes-d'Armor. Ils sont visibles dans le département 22 et adoptables partout en France et en Belgique.</p></details>
+        <details name="hx-faq"><summary>Comment adopter un chien ?</summary><p class="hx-faq-a">Ouvrez la fiche du chien qui vous touche, cliquez sur « Je suis intéressé(e) » et remplissez le formulaire. Votre candidature arrive directement à l'association.</p></details>
+        <details name="hx-faq"><summary>D'où viennent les chiens ?</summary><p class="hx-faq-a">Beaucoup ont été sauvés de fourrières en Roumanie, notamment celle de Târgu Jiu, avant de rejoindre la Bretagne.</p></details>
+        <details name="hx-faq"><summary>Je ne peux pas adopter, comment aider ?</summary><p class="hx-faq-a">Vous pouvez devenir famille d'accueil, bénévole, faire un don ou simplement partager nos publications. Chaque geste compte.</p></details>
+        <details name="hx-faq"><summary>L'association accueille aussi des humains ?</summary><p class="hx-faq-a">Oui. Des bénévoles isolés ou en situation de handicap trouvent ici un endroit où se rendre utiles, entourés d'animaux et de nature.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="hx-find" aria-labelledby="hx-find-title">
+  <div class="hx-find-info">
+    <p class="hx-label">Venir nous voir</p>
+    <h2 class="hx-h2" id="hx-find-title">Nous trouver</h2>
+    <address>1 Tachen Rignou, 22810 Plougonver<br>En pleine campagne des Côtes-d'Armor, entre Callac et Guingamp.</address>
+    <ul class="hx-find-list">
+      <li><a href="tel:+33659120271"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z'/></svg>+33 6 59 12 02 71</a></li>
+      <li><a href="mailto:dogcytocin@hotmail.com"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M3 6h18v12H3z'/><path d='M3 6l9 7 9-7'/></svg>dogcytocin@hotmail.com</a></li>
+      <li><a href="https://wa.me/33659120271" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-5A8.5 8.5 0 1 1 21 11.5z'/></svg>WhatsApp</a></li>
+    </ul>
+    <a href="https://www.openstreetmap.org/?mlat=48.5008547&amp;mlon=-3.3676242#map=15/48.5008547/-3.3676242" target="_blank" rel="noopener" class="hx-btn is-line">Voir en plein écran</a>
+  </div>
+  <div class="hx-find-map">
+    <iframe
           src="https://www.openstreetmap.org/export/embed.html?bbox=-3.3776242%2C48.4938547%2C-3.3576242%2C48.5078547&amp;layer=mapnik&amp;marker=48.5008547%2C-3.3676242"
           loading="lazy"
           title="Localisation de l'association, 1 Tachen Rignou, 22810 Plougonver"></iframe>
-      </div>
-    </div>
   </div>
 </section>
 
-<section class="hv2-section" aria-labelledby="hm-final-title">
+<section class="hx-final" aria-labelledby="hx-final-title">
   <div class="hv2-wrap">
-    <div class="hm-final-card">
-      <h2 class="hm-final-title" id="hm-final-title">Donnez-leur du temps.</h2>
-      <p class="hm-final-text">Dons, matériel, temps ou compétences : chaque geste aide à soigner les chiens et à faire avancer le terrain de Plougonver.</p>
-      <div class="hm-final-actions">
-        <a href="nous-soutenir.html" class="hv2-btn is-ink">Faire un don</a>
-        <a href="devenir-benevole.html" class="hv2-btn is-ghost">Devenir bénévole</a>
-      </div>
+    <h2 id="hx-final-title">Donnez-leur du temps.</h2>
+    <p>Dons, matériel, temps ou compétences : chaque geste aide à soigner les chiens et à faire avancer le terrain de Plougonver.</p>
+    <div class="hx-final-actions">
+      <a href="nous-soutenir.html" class="hx-btn is-ink">Faire un don</a>
+      <a href="devenir-benevole.html" class="hx-btn is-line-ink">Devenir bénévole</a>
     </div>
   </div>
 </section>
