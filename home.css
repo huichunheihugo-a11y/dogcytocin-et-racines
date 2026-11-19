@@ -6,26 +6,23 @@
 /* --- Hero : la citation, et ceux qui attendent --- */
 
 .hm-hero {
-  padding: clamp(28px, 4.5vw, 60px) 0 clamp(44px, 6vw, 80px);
+  padding: clamp(18px, 2.2vw, 30px) 0 clamp(40px, 5vw, 64px);
 }
 
-/* Le texte reste aligne sur le logo et le reste de la page ; c'est le collage qui deborde un peu
-   vers la droite (dans la marge) pour rester grand. */
-.hm-hero { overflow-x: clip; }
-
-.hm-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
+.hm-hero-copy {
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .hm-h1 {
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   font-family: var(--font-sans);
   font-weight: 800;
   text-transform: none;
 }
+
+.hm-hero .hv2-orn { margin: 0 auto 8px; }
 
 .hm-kicker {
   display: block;
@@ -37,20 +34,18 @@
   color: #55603a;
 }
 
-/* Guillemet suspendu : le texte de la citation reste aligne sur le bord gauche. */
 .hm-quote {
   display: block;
-  font-size: clamp(2.2rem, 4.1vw, 3.8rem);
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
   line-height: 1.03;
-  letter-spacing: -0.035em;
-  text-indent: -0.42em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
   color: var(--brown-deepest);
 }
 
 .hm-sign {
   display: block;
-  margin-top: 20px;
+  margin-top: 18px;
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
@@ -61,15 +56,63 @@
 .hm-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-  margin-bottom: 30px;
+}
+
+/* Rangee de quatre photos, toutes a la meme hauteur : chaque largeur suit le format de la photo
+   (--ar), donc rien n'est rogne. Seuls le cadre blanc et une legere inclinaison en font des
+   tirages. Sur telephone la rangee se fait au doigt. */
+.hm-strip {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(10px, 1.6vw, 20px);
+  margin-top: clamp(30px, 3.2vw, 44px);
+  padding-top: 14px;
+}
+
+.hm-print {
+  display: flex;
+  flex: var(--ar, 1) 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(5px, 0.7vw, 8px);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 46px rgba(var(--brown-dark-rgb), 0.2);
+  transform: rotate(var(--r, 0deg));
+}
+
+.hm-print img {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-print { animation: hm-print-in 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hm-print:nth-of-type(2) { animation-delay: 0.1s; }
+  .hm-print:nth-of-type(3) { animation-delay: 0.2s; }
+  .hm-print:nth-of-type(4) { animation-delay: 0.3s; }
+  .hm-hero-copy > * { animation: fx-up 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hm-hero-copy > :nth-child(2) { animation-delay: 0.12s; }
+}
+
+@keyframes hm-print-in {
+  from { opacity: 0; transform: translateY(46px) rotate(var(--r, 0deg)) scale(0.96); }
 }
 
 .hm-trust {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 26px;
-  margin: 0;
+  justify-content: center;
+  gap: 12px 30px;
+  margin: clamp(28px, 3.5vw, 40px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -98,74 +141,11 @@
   stroke-linejoin: round;
 }
 
-/* Collage : trois tirages photo, poses comme sur une table. Chaque photo est entiere, a son
-   format d'origine ; seul le cadre blanc et l'inclinaison les font "tirages". */
-
-.hm-collage {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  margin-inline: auto;
-  aspect-ratio: 1 / 1.04;
-}
-
-@media (min-width: 1200px) {
-  .hm-collage {
-    justify-self: start;
-    width: 112%;
-    max-width: none;
-    margin-inline: 0;
-  }
-}
-
-/* Une grande forme pleine derriere les photos, pour la profondeur (aucun degrade). */
-.hm-collage::before {
-  content: "";
-  position: absolute;
-  inset: 8% -3% 0 12%;
-  border-radius: 46% 54% 50% 50% / 52% 44% 56% 48%;
-  background: rgba(var(--brown-light-rgb), 0.22);
-}
-
-.hm-print {
-  position: absolute;
-  margin: 0;
-  padding: clamp(5px, 0.9vw, 8px);
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 26px 54px rgba(var(--brown-dark-rgb), 0.24);
-  transform: rotate(var(--r, 0deg));
-}
-
-.hm-print img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14px;
-}
-
-.hm-print.is-main { --r: -2deg; left: 0; top: 10%; width: 76%; z-index: 1; }
-.hm-print.is-a { --r: 4deg; right: 0; top: 0; width: 33%; z-index: 2; }
-.hm-print.is-b { --r: -4deg; left: 7%; bottom: 0; width: 29%; z-index: 3; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hm-print { animation: hm-print-in 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hm-print.is-a { animation-delay: 0.18s; }
-  .hm-print.is-b { animation-delay: 0.34s; }
-  .hm-hero-copy > * { animation: fx-up 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .hm-hero-copy > :nth-child(2) { animation-delay: 0.1s; }
-  .hm-hero-copy > :nth-child(3) { animation-delay: 0.2s; }
-}
-
-@keyframes hm-print-in {
-  from { opacity: 0; transform: translateY(46px) rotate(var(--r, 0deg)) scale(0.96); }
-}
-
 /* Compteur en direct : n'apparait que si la liste des chiens a bien charge. */
 .hm-live {
   position: absolute;
-  right: 1%;
-  bottom: 9%;
+  right: 2%;
+  top: -6px;
   z-index: 4;
   display: flex;
   align-items: center;
@@ -213,10 +193,10 @@
 /* Tampon rond qui tourne lentement. */
 .hm-badge {
   position: absolute;
-  left: -2%;
-  top: 0;
+  left: -1%;
+  top: -20px;
   z-index: 4;
-  width: clamp(86px, 17%, 118px);
+  width: clamp(80px, 9vw, 112px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--brown-light);
@@ -773,16 +753,49 @@ a.hm-card:focus-visible {
 
 .hm-final-card :focus-visible { outline-color: var(--brown-deepest); }
 
-/* --- Petits ecrans : les photos d'abord, puis le texte --- */
+/* --- Petits ecrans : la rangee de photos se fait au doigt --- */
 
-@media (max-width: 900px) {
-  .hm-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hm-collage { order: -1; max-width: 540px; }
-  .hm-quote { font-size: clamp(2.1rem, 8.4vw, 3rem); }
+@media (max-width: 760px) {
+  .hm-quote { font-size: clamp(2rem, 8.2vw, 2.8rem); }
+
+  .hm-strip {
+    --sh: clamp(250px, 68vw, 330px);
+    margin-inline: calc(-1 * clamp(20px, 4vw, 56px));
+    padding: 16px clamp(20px, 4vw, 56px) 30px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(20px, 4vw, 56px);
+    scrollbar-width: none;
+  }
+
+  .hm-strip::-webkit-scrollbar { display: none; }
+
+  .hm-print {
+    flex: 0 0 auto;
+    height: var(--sh);
+    width: calc(var(--sh) * var(--ar, 1));
+    scroll-snap-align: start;
+    transform: none;
+  }
+
+  .hm-print img { height: 100%; }
+
+  .hm-badge { display: none; }
+
+  .hm-live {
+    position: static;
+    flex: 0 0 auto;
+    align-self: center;
+    order: -1;
+    margin-right: 6px;
+    font-size: 0.85rem;
+    padding: 9px 14px 9px 11px;
+  }
+
+  .hm-trust { justify-content: flex-start; }
 }
 
 @media (max-width: 520px) {
   .hm-hero { padding-top: 20px; }
   .hm-actions .hv2-btn { flex: 1 1 100%; }
-  .hm-live { font-size: 0.82rem; padding: 9px 14px 9px 11px; }
 }
