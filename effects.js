@@ -158,23 +158,6 @@
     }, 0.95);
   };
 
-  /* ---------- Bandeau defilant ---------- */
-
-  const setupMarquee = () => {
-    doc.querySelectorAll('.fx-marquee').forEach((marquee) => {
-      const track = marquee.querySelector('.fx-marquee-track');
-      const set = marquee.querySelector('.fx-marquee-set');
-      if (!track || !set) return;
-      // 4 copies : la boucle (-50 %) ne montre jamais de vide, meme sur grand ecran.
-      for (let i = 0; i < 3; i++) {
-        const clone = set.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        track.appendChild(clone);
-      }
-      marquee.classList.add('is-ready');
-    });
-  };
-
   /* ---------- Visionneuse de photos ---------- */
 
   const ICON_X = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg>";
@@ -534,7 +517,6 @@
   /* ---------- Demarrage ---------- */
 
   const start = () => {
-    setupMarquee();
     setupGallery();
     setupNews();
     doc.querySelectorAll('[data-count]').forEach((el) => {

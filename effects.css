@@ -92,58 +92,10 @@ body.site-v2 .hv2-find .hv2-h2 {
 
 body.site-v2 .hv2-head { max-width: 760px; }
 
-/* --- Bandeau defilant --- */
-
-.fx-marquee {
-  overflow: hidden;
-  background: var(--brown-light);
-  color: var(--brown-deepest);
-  padding: clamp(18px, 2.6vw, 30px) 0;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.fx-marquee-track {
-  display: flex;
-  width: max-content;
-}
-
-.fx-marquee-set {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-}
-
-.fx-marquee-set span {
-  padding: 0 clamp(16px, 3vw, 40px);
-  font-family: var(--font-sans);
-  font-weight: 800;
-  font-size: clamp(2rem, 6.2vw, 4.6rem);
-  line-height: 1;
-  letter-spacing: -1.5px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.fx-marquee-set i {
-  flex-shrink: 0;
-  width: clamp(26px, 3.6vw, 48px);
-  height: clamp(26px, 3.6vw, 48px);
-  background: currentColor;
-  -webkit-mask: var(--fx-paw) center / contain no-repeat;
-  mask: var(--fx-paw) center / contain no-repeat;
-}
-
+/* Patte reutilisee en motif (bandeau final de l'accueil). */
 body.site-v2 {
   --fx-paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='16.2' rx='5' ry='4'/%3E%3Cellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/%3E%3Cellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/%3E%3Cellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/%3E%3Cellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/%3E%3C/svg%3E");
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .fx-marquee.is-ready .fx-marquee-track { animation: fx-marquee 38s linear infinite; }
-  .fx-marquee.is-ready:hover .fx-marquee-track { animation-play-state: paused; }
-}
-
-@keyframes fx-marquee { to { transform: translateX(-50%); } }
 
 /* --- Carrousel des chiens (donnees vivantes) --- */
 
@@ -649,12 +601,10 @@ html.fx .dog-card.is-linked { animation: fx-ring 2.6s ease both; }
   .fx-in.fx-in, .fx-wipe.fx-wipe { opacity: 1; transform: none; clip-path: none; transition: none; }
   .fx-mark, .fx-in .fx-mark { background-size: 100% 0.36em; transition: none; }
   .fx-steps.fx-draw::after { transform: none; transition: none; }
-  .fx-marquee-track { width: 100%; justify-content: center; }
-  .fx-marquee-set + .fx-marquee-set { display: none; }
   .fx-dogs-track { scroll-behavior: auto; }
 }
 
 @media print {
   .fx-in, .fx-wipe { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  .fx-progress, .fx-marquee, .fx-lb { display: none !important; }
+  .fx-progress, .fx-lb { display: none !important; }
 }
