@@ -1,0 +1,788 @@
+/* ===== Accueil : refonte complete (prefixe hm-) =====
+   Charge apres style.css et effects.css, uniquement par index.html. Meme univers que le reste du
+   site (olive, caramel, creme, Inter en gras, boutons ronds, cartes arrondies), nouvelle
+   structure. Les photos sont toujours affichees entieres, sans voile ni flou. */
+
+/* --- Hero : la citation, et ceux qui attendent --- */
+
+.hm-hero {
+  padding: clamp(28px, 4.5vw, 60px) 0 clamp(44px, 6vw, 80px);
+}
+
+/* Le texte reste aligne sur le logo et le reste de la page ; c'est le collage qui deborde un peu
+   vers la droite (dans la marge) pour rester grand. */
+.hm-hero { overflow-x: clip; }
+
+.hm-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.hm-h1 {
+  margin: 0 0 28px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  text-transform: none;
+}
+
+.hm-kicker {
+  display: block;
+  margin: 0 0 16px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: #55603a;
+}
+
+/* Guillemet suspendu : le texte de la citation reste aligne sur le bord gauche. */
+.hm-quote {
+  display: block;
+  font-size: clamp(2.2rem, 4.1vw, 3.8rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  text-indent: -0.42em;
+  text-wrap: balance;
+  color: var(--brown-deepest);
+}
+
+.hm-sign {
+  display: block;
+  margin-top: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.hm-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-trust li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brown-dark);
+}
+
+.hm-trust svg {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: 50%;
+  background: rgba(var(--brown-light-rgb), 0.2);
+  fill: none;
+  stroke: var(--brown-light-dark);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Collage : trois tirages photo, poses comme sur une table. Chaque photo est entiere, a son
+   format d'origine ; seul le cadre blanc et l'inclinaison les font "tirages". */
+
+.hm-collage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.04;
+}
+
+@media (min-width: 1200px) {
+  .hm-collage {
+    justify-self: start;
+    width: 112%;
+    max-width: none;
+    margin-inline: 0;
+  }
+}
+
+/* Une grande forme pleine derriere les photos, pour la profondeur (aucun degrade). */
+.hm-collage::before {
+  content: "";
+  position: absolute;
+  inset: 8% -3% 0 12%;
+  border-radius: 46% 54% 50% 50% / 52% 44% 56% 48%;
+  background: rgba(var(--brown-light-rgb), 0.22);
+}
+
+.hm-print {
+  position: absolute;
+  margin: 0;
+  padding: clamp(5px, 0.9vw, 8px);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 26px 54px rgba(var(--brown-dark-rgb), 0.24);
+  transform: rotate(var(--r, 0deg));
+}
+
+.hm-print img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.hm-print.is-main { --r: -2deg; left: 0; top: 10%; width: 76%; z-index: 1; }
+.hm-print.is-a { --r: 4deg; right: 0; top: 0; width: 33%; z-index: 2; }
+.hm-print.is-b { --r: -4deg; left: 7%; bottom: 0; width: 29%; z-index: 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-print { animation: hm-print-in 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hm-print.is-a { animation-delay: 0.18s; }
+  .hm-print.is-b { animation-delay: 0.34s; }
+  .hm-hero-copy > * { animation: fx-up 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hm-hero-copy > :nth-child(2) { animation-delay: 0.1s; }
+  .hm-hero-copy > :nth-child(3) { animation-delay: 0.2s; }
+}
+
+@keyframes hm-print-in {
+  from { opacity: 0; transform: translateY(46px) rotate(var(--r, 0deg)) scale(0.96); }
+}
+
+/* Compteur en direct : n'apparait que si la liste des chiens a bien charge. */
+.hm-live {
+  position: absolute;
+  right: 1%;
+  bottom: 9%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 11px 18px 11px 14px;
+  border-radius: 50px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(var(--brown-dark-rgb), 0.22);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--brown-deepest);
+}
+
+.hm-live[hidden] { display: none; }
+
+.hm-live b { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.hm-dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4d8f46;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #4d8f46;
+    animation: hm-pulse 2s ease-out infinite;
+  }
+}
+
+@keyframes hm-pulse {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* Tampon rond qui tourne lentement. */
+.hm-badge {
+  position: absolute;
+  left: -2%;
+  top: 0;
+  z-index: 4;
+  width: clamp(86px, 17%, 118px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brown-light);
+  box-shadow: 0 14px 34px rgba(var(--brown-dark-rgb), 0.22);
+}
+
+.hm-badge svg { display: block; width: 100%; height: 100%; }
+
+.hm-badge text {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 10.6px;
+  letter-spacing: 0.04em;
+  fill: var(--brown-deepest);
+}
+
+.hm-badge .hm-ring { transform-origin: 60px 60px; }
+
+.hm-badge .hm-paw { fill: var(--brown-deepest); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hm-badge .hm-ring { animation: hm-spin 26s linear infinite; }
+}
+
+@keyframes hm-spin { to { transform: rotate(360deg); } }
+
+/* --- Comment agir : quatre grandes cartes --- */
+
+.hm-act-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 22px);
+}
+
+.hm-act {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  padding: 26px 24px 24px;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--brown-deepest);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hm-act.is-dark { background: var(--brown-dark); color: var(--cream); }
+.hm-act.is-caramel { background: var(--brown-light); color: var(--brown-deepest); }
+
+@media (hover: hover) {
+  .hm-act:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+  }
+}
+
+.hm-act:focus-visible {
+  outline: 3px solid var(--brown-deepest);
+  outline-offset: 3px;
+}
+
+.hm-act.is-dark:focus-visible { outline-color: var(--brown-light); }
+
+.hm-act-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: auto;
+  border-radius: 18px;
+  background: rgba(var(--brown-light-rgb), 0.2);
+  color: var(--brown-light-dark);
+}
+
+.hm-act.is-dark .hm-act-icon { background: rgba(255, 255, 255, 0.12); color: var(--brown-light); }
+.hm-act.is-caramel .hm-act-icon { background: rgba(29, 32, 19, 0.14); color: var(--brown-deepest); }
+
+.hm-act-icon svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hm-act h3 {
+  margin: 34px 0 6px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  color: inherit;
+}
+
+.hm-act p {
+  margin: 0;
+  padding-right: 44px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: inherit;
+  opacity: 0.82;
+}
+
+.hm-act-arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brown-deepest);
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.hm-act.is-dark .hm-act-arrow { background: var(--brown-light); color: var(--brown-deepest); }
+.hm-act.is-caramel .hm-act-arrow { background: var(--brown-deepest); color: var(--brown-light); }
+
+.hm-act-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .hm-act:hover .hm-act-arrow { transform: translate(3px, -3px) rotate(-8deg); }
+}
+
+@media (max-width: 1000px) {
+  .hm-act-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .hm-act { min-height: 0; padding: 22px 20px; }
+  .hm-act h3 { margin-top: 22px; }
+}
+
+/* --- Mission en mosaique --- */
+
+.hm-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.hm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  color: var(--brown-deepest);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+a.hm-card:focus-visible {
+  outline: 3px solid var(--brown-deepest);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  a.hm-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  a.hm-card:hover .hm-card-photo img { transform: scale(1.05); }
+}
+
+.hm-card.is-wide { grid-column: span 7; flex-direction: row; }
+.hm-card.is-side { grid-column: span 5; }
+.hm-card.is-stat,
+.hm-card.is-cta { grid-column: span 4; }
+
+.hm-card-photo {
+  display: block;
+  flex: 0 0 44%;
+  overflow: hidden;
+}
+
+.hm-card.is-side .hm-card-photo { flex: 0 0 auto; aspect-ratio: 16 / 10; }
+
+.hm-card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hm-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.hm-card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  color: inherit;
+}
+
+.hm-card p {
+  margin: 0 0 20px;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.hm-card .hv2-card-more { margin-top: auto; }
+
+.hm-card.is-stat,
+.hm-card.is-cta {
+  justify-content: space-between;
+  min-height: 230px;
+  padding: clamp(22px, 3vw, 32px);
+}
+
+.hm-card.is-stat.is-dark { background: var(--brown-dark); color: var(--cream); }
+
+.hm-card .hm-stat-num {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.7rem, 4.6vw, 3.9rem);
+  font-variant-numeric: lining-nums;
+  line-height: 0.95;
+  color: var(--brown-light-dark);
+}
+
+.hm-card.is-dark .hm-stat-num { color: var(--caramel-soft, #d9b78f); }
+
+.hm-card.is-stat p:not(.hm-stat-num) { margin: 14px 0 0; max-width: 17em; }
+.hm-card.is-dark p { color: rgba(var(--cream-rgb), 0.86); }
+
+.hm-card.is-cta { background: var(--brown-light); }
+.hm-card.is-cta h3 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+.hm-card.is-cta p { color: var(--brown-deepest); opacity: 0.85; margin-bottom: 22px; }
+
+.hm-cta-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 50px;
+  background: var(--brown-deepest);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.hm-cta-btn::after {
+  content: "\2192";
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  a.hm-card:hover .hm-cta-btn::after { transform: translateX(5px); }
+}
+
+@media (max-width: 1000px) {
+  .hm-card.is-wide,
+  .hm-card.is-side { grid-column: span 12; }
+  .hm-card.is-stat,
+  .hm-card.is-cta { grid-column: span 6; }
+  .hm-card.is-cta { grid-column: span 12; }
+}
+
+@media (max-width: 720px) {
+  .hm-card.is-wide { flex-direction: column; }
+  .hm-card.is-wide .hm-card-photo { flex: 0 0 auto; aspect-ratio: 16 / 10; }
+  .hm-card.is-stat { grid-column: span 12; min-height: 0; }
+}
+
+/* --- Dernieres nouvelles (donnees vivantes) --- */
+
+.hm-news[hidden] { display: none; }
+
+.hm-news-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+}
+
+.hm-news-top .hv2-head { margin-bottom: 0; }
+
+.hm-news-grid {
+  display: grid;
+  gap: clamp(16px, 2.4vw, 28px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hm-news-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+.hm-news-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.hm-news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--brown-deepest);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hm-news-grid[data-count="1"] .hm-news-card { flex-direction: row; }
+
+@media (hover: hover) {
+  .hm-news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .hm-news-card:hover .hm-news-photo img { transform: scale(1.05); }
+}
+
+.hm-news-card:focus-visible {
+  outline: 3px solid var(--brown-deepest);
+  outline-offset: 3px;
+}
+
+.hm-news-photo {
+  display: block;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--khaki);
+}
+
+.hm-news-grid[data-count="1"] .hm-news-photo { flex: 0 0 46%; aspect-ratio: auto; min-height: 300px; }
+
+.hm-news-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hm-news-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.6vw, 30px);
+}
+
+.hm-news-date {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a5732;
+}
+
+.hm-news-title {
+  margin: 0 0 10px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--brown-deepest);
+}
+
+.hm-news-text {
+  display: -webkit-box;
+  margin: 0 0 18px;
+  overflow: hidden;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.hm-news-body .hv2-card-more { margin-top: auto; }
+
+@media (max-width: 900px) {
+  .hm-news-grid,
+  .hm-news-grid[data-count="2"] { grid-template-columns: minmax(0, 1fr); }
+  .hm-news-grid[data-count="1"] .hm-news-card { flex-direction: column; }
+  .hm-news-grid[data-count="1"] .hm-news-photo { flex: 0 0 auto; aspect-ratio: 16 / 10; min-height: 0; }
+}
+
+/* --- Questions frequentes --- */
+
+.hm-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+
+.hm-faq-grid .hv2-head { position: sticky; top: 110px; margin-bottom: 0; }
+
+.hm-faq { display: grid; gap: 12px; }
+
+.hm-faq details {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.hm-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.04rem;
+  line-height: 1.35;
+  color: var(--brown-deepest);
+}
+
+.hm-faq summary::-webkit-details-marker { display: none; }
+
+.hm-faq summary:focus-visible {
+  outline: 3px solid var(--brown-deepest);
+  outline-offset: 2px;
+}
+
+.hm-faq summary::after {
+  content: "+";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(var(--brown-light-rgb), 0.2);
+  color: var(--brown-light-dark);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.hm-faq details[open] summary::after {
+  background: var(--brown-light);
+  color: var(--brown-deepest);
+  transform: rotate(45deg);
+}
+
+.hm-faq-a {
+  margin: 0;
+  padding: 0 24px 22px;
+  max-width: 40em;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .hm-faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .hm-faq-grid .hv2-head { position: static; margin-bottom: 28px; }
+}
+
+/* --- Bandeau final --- */
+
+.hm-final-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(44px, 7vw, 96px) clamp(24px, 6vw, 80px);
+  border-radius: 36px;
+  background: var(--brown-light);
+  color: var(--brown-deepest);
+}
+
+.hm-final-card::after {
+  content: "";
+  position: absolute;
+  right: -3%;
+  bottom: -14%;
+  width: clamp(200px, 32%, 380px);
+  aspect-ratio: 1;
+  background: rgba(29, 32, 19, 0.09);
+  -webkit-mask: var(--fx-paw) center / contain no-repeat;
+  mask: var(--fx-paw) center / contain no-repeat;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.hm-final-card > * { position: relative; z-index: 1; }
+
+.hm-final-title {
+  margin: 0 0 18px;
+  max-width: 11em;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: none;
+  text-wrap: balance;
+  color: var(--brown-deepest);
+}
+
+.hm-final-text {
+  margin: 0 0 32px;
+  max-width: 32em;
+  font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--brown-deepest);
+}
+
+.hm-final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hv2-btn.is-ink {
+  background: var(--brown-deepest);
+  color: var(--cream);
+}
+
+.hv2-btn.is-ink:hover { box-shadow: 0 8px 22px rgba(29, 32, 19, 0.4); }
+
+.hm-final-card .hv2-btn.is-ghost {
+  color: var(--brown-deepest);
+  border-color: rgba(29, 32, 19, 0.6);
+}
+
+.hm-final-card .hv2-btn.is-ghost:hover { background: rgba(29, 32, 19, 0.1); }
+
+.hm-final-card :focus-visible { outline-color: var(--brown-deepest); }
+
+/* --- Petits ecrans : les photos d'abord, puis le texte --- */
+
+@media (max-width: 900px) {
+  .hm-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hm-collage { order: -1; max-width: 540px; }
+  .hm-quote { font-size: clamp(2.1rem, 8.4vw, 3rem); }
+}
+
+@media (max-width: 520px) {
+  .hm-hero { padding-top: 20px; }
+  .hm-actions .hv2-btn { flex: 1 1 100%; }
+  .hm-live { font-size: 0.82rem; padding: 9px 14px 9px 11px; }
+}

@@ -98,6 +98,7 @@
     '.hv2-head', '.hv2-tile', '.hv2-card', '.hv2-fact', '.hv2-story-text', '.hv2-story-photo',
     '.hv2-gallery figure', '.hv2-more', '.hv2-find .contact-location', '.hv2-find .map-frame',
     '.hv2-cta', '.fx-step', '.fx-dogs-top', '.fx-dogs-cta',
+    '.hm-act', '.hm-card', '.hm-news-top', '.hm-news-card', '.hm-faq details', '.hm-final-card',
     '.who-we-are', '.feature-split-text', '.feature-split-media', '.support-item',
     '.fundraiser-box', '.form-card', '.contact-method', '.section-intro', '.fade-in',
   ].join(',');
@@ -407,6 +408,14 @@
           }
         }
 
+        // Pastille du hero : meme chiffre que le carrousel, affichee seulement si les donnees sont la.
+        const chip = doc.querySelector('.hm-live');
+        if (chip && waiting > 0) {
+          chip.querySelector('b').textContent = String(waiting);
+          chip.querySelector('.hm-live-label').textContent = waiting > 1 ? 'chiens attendent une famille' : 'chien attend une famille';
+          chip.hidden = false;
+        }
+
         section.hidden = false;
 
         if (!reduce) {
@@ -444,11 +453,90 @@
       .catch(() => { /* pas de reseau ou API absente : la section reste simplement cachee */ });
   };
 
+  /* ---------- Dernieres nouvelles (donnees vivantes) ---------- */
+
+  const excerpt = (text, max) => {
+    const t = String(text || '').replace(/\s+/g, ' ').trim();
+    if (t.length <= max) return t;
+    const cut = t.slice(0, max);
+    const space = cut.lastIndexOf(' ');
+    return (space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.!?-]+$/, '') + '…';
+  };
+
+  const makeNewsCard = (post) => {
+    const a = doc.createElement('a');
+    a.className = 'hm-news-card';
+    a.href = 'actualites.html';
+
+    if (post.image_url) {
+      const photo = doc.createElement('span');
+      photo.className = 'hm-news-photo';
+      const img = doc.createElement('img');
+      img.src = post.image_url;
+      img.alt = '';
+      img.loading = 'lazy';
+      photo.appendChild(img);
+      a.appendChild(photo);
+    }
+
+    const body = doc.createElement('span');
+    body.className = 'hm-news-body';
+
+    const when = post.created_at ? new Date(post.created_at) : null;
+    if (when && !isNaN(when)) {
+      const date = doc.createElement('span');
+      date.className = 'hm-news-date';
+      date.textContent = when.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      body.appendChild(date);
+    }
+
+    const title = doc.createElement('span');
+    title.className = 'hm-news-title';
+    title.style.display = 'block';
+    title.textContent = post.title || '';
+    body.appendChild(title);
+
+    const text = doc.createElement('span');
+    text.className = 'hm-news-text';
+    text.textContent = excerpt(post.content, 190);
+    body.appendChild(text);
+
+    const more = doc.createElement('span');
+    more.className = 'hv2-card-more';
+    more.textContent = 'Lire la suite';
+    body.appendChild(more);
+
+    a.appendChild(body);
+    return a;
+  };
+
+  const setupNews = () => {
+    const section = doc.getElementById('hm-news');
+    if (!section || !window.fetch) return;
+    fetch('/api/blog-posts')
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('api'))))
+      .then((data) => {
+        const posts = ((data && data.posts) || [])
+          .slice()
+          .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+          .slice(0, 3);
+        if (!posts.length) return;
+        const grid = section.querySelector('.hm-news-grid');
+        grid.dataset.count = String(posts.length);
+        posts.forEach((post) => grid.appendChild(makeNewsCard(post)));
+        section.hidden = false;
+        setupReveal(section);
+        queueCheck();
+      })
+      .catch(() => { /* pas de reseau : la section reste cachee */ });
+  };
+
   /* ---------- Demarrage ---------- */
 
   const start = () => {
     setupMarquee();
     setupGallery();
+    setupNews();
     doc.querySelectorAll('[data-count]').forEach((el) => {
       if (el.closest('#fx-dogs')) return; // le compteur des chiens demarre apres le chargement des donnees
       setupCounter(el);
