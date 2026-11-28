@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="image" href="images/chien-assis.jpg" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
@@ -99,37 +100,56 @@
 </nav>
 
 <main id="contenu">
-<section class="hero-dogs" id="rail-section" aria-labelledby="hero-title">
-  <div class="wrap hero-dogs-head">
-    <div class="hero-dogs-text">
-      <h1 class="hero-dogs-title" id="hero-title">
+<section class="bento-hero" aria-labelledby="hero-title">
+  <div class="wrap bento">
+    <div class="bento-main">
+      <span class="bento-paw" aria-hidden="true"><svg viewBox='0 0 24 24' aria-hidden='true' fill='currentColor'><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span>
+      <h1 class="bento-title" id="hero-title">
         <span class="label">Association de protection animale en Bretagne</span>
-        <span class="hero-dogs-main">Ils attendent une famille</span>
+        <span class="bento-quote">« Si j'attends d'être prête, certains d'entre eux ne seront plus là »</span>
       </h1>
-      <figure class="hero-dogs-quote">
-        <blockquote>« Si j'attends d'être prête, certains d'entre eux ne seront plus là »</blockquote>
-        <figcaption>La fondatrice de Dogcytocin et Racines</figcaption>
-      </figure>
-    </div>
-    <div class="hero-dogs-side">
-      <p class="hero-count"><span class="live-dot" aria-hidden="true"></span><span class="rail-count">Des chiens sauvés de Roumanie, adoptables en France et en Belgique.</span></p>
+      <p class="bento-sign">La fondatrice de Dogcytocin et Racines</p>
       <div class="btn-row">
-        <a class="btn btn-ink" href="nos-chiens.html">Voir tous les chiens</a>
-        <a class="btn btn-line" href="nous-soutenir.html">Nous aider</a>
+        <a class="btn btn-kraft" href="nos-chiens.html">Voir les chiens à adopter</a>
+        <a class="btn btn-line-light" href="notre-histoire.html">Notre histoire</a>
       </div>
-      <div class="rail-nav">
-        <button class="rail-btn rail-prev" type="button" aria-label="Chiens précédents"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>
-        <button class="rail-btn rail-next" type="button" aria-label="Chiens suivants"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>
-      </div>
+    </div>
+    <div class="bento-photo"><img src="images/chien-assis.jpg" width="676" height="1200" alt="Un chien assis sur la terre, attentif, le regard tourné vers l'objectif" fetchpriority="high"></div>
+    <a class="bento-stat" href="nos-chiens.html">
+      <span class="bento-live"><span class="live-dot" aria-hidden="true"></span>En ce moment</span>
+      <span class="bento-num" hidden></span>
+      <span class="bento-stat-text">Ils cherchent une famille, partout en France et en Belgique.</span>
+      <span class="bento-avatars" aria-hidden="true"></span>
+      <span class="link-arrow">Les rencontrer</span>
+    </a>
+    <a class="bento-give" href="nous-soutenir.html">
+      <span class="bento-give-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-7.1-4.35-9.6-8.6C.6 8.4 3.1 5 6.6 5c2 0 3.5 1.2 5.4 3.4C13.9 6.2 15.4 5 17.4 5c3.5 0 6 3.4 4.2 7.4C19.1 16.65 12 21 12 21z'/></svg></span>
+      <span class="bento-give-text"><strong>Faire un don</strong><span>Aider à soigner les chiens</span></span>
+      <span class="bento-give-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<section class="section rail-section" id="rail-section" aria-labelledby="rail-title">
+  <div class="wrap sec-head-row">
+    <div class="sec-head" data-reveal>
+      <p class="label">À adopter</p>
+      <h2 class="h2" id="rail-title">Ils attendent une famille</h2>
+      <p class="lead rail-count">Des chiens sauvés de Roumanie, adoptables partout en France et en Belgique.</p>
+    </div>
+    <div class="rail-nav">
+      <button class="rail-btn rail-prev" type="button" aria-label="Chiens précédents"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>
+      <button class="rail-btn rail-next" type="button" aria-label="Chiens suivants"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>
     </div>
   </div>
   <div class="rail rail-hero" data-rail tabindex="0" role="region" aria-label="Chiens de l'association, faites défiler">
-      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-assis.jpg" alt="Un chien assis sur la terre, attentif"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
-      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-fourriere.jpg" alt="Un chien derrière les barreaux de son box"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
-      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-attentif.jpg" alt="Un chien debout près d'un mur de parpaings" style="object-position: center 40%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
-      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-confiant.jpg" alt="Un chien détendu, allongé dans l'herbe" style="object-position: center 56%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
-      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-promenade.jpg" alt="Un chien en laisse sur un chemin de terre"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-fourriere.jpg" alt="Un chien derrière les barreaux de son box" loading="lazy"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-attentif.jpg" alt="Un chien debout près d'un mur de parpaings" loading="lazy" style="object-position: center 40%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-confiant.jpg" alt="Un chien détendu, allongé dans l'herbe" loading="lazy" style="object-position: center 56%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-promenade.jpg" alt="Un chien en laisse sur un chemin de terre" loading="lazy"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-repos.jpg" alt="Un chien au repos sur une couverture" loading="lazy" style="object-position: center 45%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
   </div>
+  <div class="wrap"><a class="btn btn-ink" href="nos-chiens.html">Voir tous les chiens</a></div>
 </section>
 
 <nav class="quick" aria-label="Agir avec nous">

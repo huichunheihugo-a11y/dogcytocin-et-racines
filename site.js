@@ -392,6 +392,25 @@
             : 'Faites connaissance avec ceux qui arrivent bientôt.';
         }
 
+        // Bloc "en direct" du haut de page : nombre de chiens et petites photos rondes.
+        const statNum = doc.querySelector('.bento-num');
+        const statText = doc.querySelector('.bento-stat-text');
+        const avatars = doc.querySelector('.bento-avatars');
+        if (statNum && waiting > 0) {
+          statNum.textContent = String(waiting);
+          statNum.hidden = false;
+          if (statText) statText.textContent = waiting > 1 ? 'chiens attendent une famille' : 'chien attend une famille';
+        }
+        if (avatars && !avatars.children.length) {
+          dogs.filter((d) => d.image_url).slice(0, 4).forEach((d) => {
+            const im = doc.createElement('img');
+            im.src = d.image_url;
+            im.alt = '';
+            im.loading = 'lazy';
+            avatars.appendChild(im);
+          });
+        }
+
         const tag = doc.querySelector('.live-tag');
         if (tag && waiting > 0) {
           tag.querySelector('b').textContent = String(waiting);
