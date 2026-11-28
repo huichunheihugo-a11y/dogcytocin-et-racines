@@ -330,6 +330,36 @@
     }, true);
   };
 
+  // Fleches et glisse a la souris pour tout carrousel [data-rail] (chiens, photos du terrain).
+  const setupRailControls = (track) => {
+    if (!track || track.dataset.railReady) return;
+    track.dataset.railReady = '1';
+    const section = track.closest('section') || doc;
+    const prev = section.querySelector('.rail-prev');
+    const next = section.querySelector('.rail-next');
+    const nav = section.querySelector('.rail-nav');
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      if (nav) nav.hidden = max <= 4;
+      if (prev) prev.disabled = track.scrollLeft <= 2;
+      if (next) next.disabled = track.scrollLeft >= max - 2;
+    };
+    const step = (dir) => {
+      const card = track.firstElementChild;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+      const w = card ? card.getBoundingClientRect().width + gap : 280;
+      track.scrollBy({ left: dir * w * 1.5, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    if (prev) prev.addEventListener('click', () => step(-1));
+    if (next) next.addEventListener('click', () => step(1));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    setupDragScroll(track);
+    update();
+    setTimeout(update, 300);
+    window.addEventListener('load', update);
+  };
+
   const setupRail = () => {
     const section = doc.getElementById('rail-section');
     if (!section || !window.fetch) return;
@@ -362,29 +392,7 @@
         section.hidden = false;
         setupReveal(section);
         queueCheck();
-
-        const prev = section.querySelector('.rail-prev');
-        const next = section.querySelector('.rail-next');
-        const nav = section.querySelector('.rail-nav');
-        const update = () => {
-          const max = track.scrollWidth - track.clientWidth;
-          if (nav) nav.hidden = max <= 4;
-          if (prev) prev.disabled = track.scrollLeft <= 2;
-          if (next) next.disabled = track.scrollLeft >= max - 2;
-        };
-        const step = (dir) => {
-          const card = track.querySelector('.dog-tile');
-          const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
-          const w = card ? card.getBoundingClientRect().width + gap : 280;
-          track.scrollBy({ left: dir * w * 1.5, behavior: reduce ? 'auto' : 'smooth' });
-        };
-        if (prev) prev.addEventListener('click', () => step(-1));
-        if (next) next.addEventListener('click', () => step(1));
-        track.addEventListener('scroll', update, { passive: true });
-        window.addEventListener('resize', update);
-        setupDragScroll(track);
-        update();
-        setTimeout(update, 300);
+        setupRailControls(track);
       })
       .catch(() => { /* pas de reseau ou API absente : la section reste cachee */ });
   };
@@ -471,6 +479,9 @@
     doc.querySelectorAll('[data-count]').forEach(setupCounter);
     doc.querySelectorAll('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
     setupReveal();
+    doc.querySelectorAll('[data-rail]').forEach((track) => {
+      if (!track.closest('[hidden]')) setupRailControls(track);
+    });
     setupRail();
     setupNews();
     queueCheck();

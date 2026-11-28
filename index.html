@@ -221,19 +221,25 @@
   </div>
 </section>
 
-<section aria-labelledby="terrain-title">
-  <div class="wrap section" style="padding-bottom: clamp(28px, 4vw, 44px);">
-    <div class="sec-head" data-reveal style="margin-bottom: 0;">
+<section class="section rail-section" aria-labelledby="terrain-title">
+  <div class="wrap sec-head-row">
+    <div class="sec-head" data-reveal>
       <p class="label">Sur le terrain</p>
       <h2 class="h2" id="terrain-title">La vie de l'association, au quotidien</h2>
+      <p class="lead">Chantiers, promenades et moments de calme : touchez une photo pour l'agrandir.</p>
+    </div>
+    <div class="rail-nav">
+      <button class="rail-btn rail-prev" type="button" aria-label="Photos précédentes"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>
+      <button class="rail-btn rail-next" type="button" aria-label="Photos suivantes"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>
     </div>
   </div>
-  <div class="strip" data-gallery style="--strip-ratio: 4.35;">
-    <figure style="--ar: 1.3333;"><img src="images/chantier-poteaux.jpg" alt="Des bénévoles installant des poteaux" loading="lazy"><figcaption>Pose des poteaux</figcaption></figure>
-    <figure style="--ar: 0.5625;"><img src="images/chien-jouet.jpg" alt="Un chien de l'association près de sa gamelle rouge" loading="lazy"><figcaption>Un peu de joie</figcaption></figure>
-    <figure style="--ar: 1.3333;"><img src="images/chantier-debroussaillage.jpg" alt="Aménagement du jardin" loading="lazy"><figcaption>Aménagement du jardin</figcaption></figure>
-    <figure style="--ar: 0.5625;"><img src="images/chiens-calins.jpg" alt="Un chien de l'association blotti au calme" loading="lazy"><figcaption>Un moment de calme</figcaption></figure>
-    <figure style="--ar: 0.5625;"><img src="images/chien-promenade.jpg" alt="Un chien en laisse sur un chemin de terre" loading="lazy"><figcaption>À la promenade</figcaption></figure>
+  <div class="rail" data-rail data-gallery tabindex="0" role="region" aria-label="Photos du terrain, faites défiler">
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/chantier-cloture.jpg" alt="Des bénévoles installant une clôture" loading="lazy"></span><figcaption>Travaux de construction</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/chien-jouet.jpg" alt="Un chien de l'association près de sa gamelle rouge" loading="lazy" style="object-position: center 62%;"></span><figcaption>Un peu de joie entre deux chantiers</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/chantier-poteaux.jpg" alt="Des bénévoles installant des poteaux" loading="lazy"></span><figcaption>Pose des poteaux</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/chiens-calins.jpg" alt="Un chien de l'association blotti au calme" loading="lazy" style="object-position: center 70%;"></span><figcaption>Un moment de calme</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/chantier-outils.jpg" alt="Outils utilisés pour les travaux d'aménagement du terrain" loading="lazy" style="object-position: center 15%;"></span><figcaption>Les outils du chantier</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/chien-promenade.jpg" alt="Un chien en laisse sur un chemin de terre" loading="lazy"></span><figcaption>À la promenade</figcaption></figure>
   </div>
   <div class="follow-bar on-olive">
     <div class="wrap">
