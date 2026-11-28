@@ -2224,7 +2224,11 @@ select.field:focus { background-color: var(--surface); }
 .product.is-wide .product-body > p { font-size: 1.05rem; }
 
 /* L'assiette de degustation */
-.product.is-tasting { border-color: transparent; background: var(--caramel-soft); }
+.product.is-tasting { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); border-color: transparent; background: var(--caramel-soft); }
+.product.is-tasting .product-photo { aspect-ratio: auto; min-height: 260px; }
+.product.is-tasting .product-body { justify-content: center; padding: clamp(24px, 3vw, 40px); }
+.product.is-tasting .h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+.product.is-tasting .product-body > p { max-width: 36em; font-size: 1.05rem; }
 .product.is-tasting .product-body > p { color: var(--ink); }
 
 @media (max-width: 1000px) {
@@ -2236,15 +2240,20 @@ select.field:focus { background-color: var(--surface); }
 
   /* Sur telephone : cartes en ligne, photo a gauche */
   .product,
-  .product.is-wide { grid-column: auto; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; border-radius: var(--r-md); }
+  .product.is-wide,
+  .product.is-tasting { grid-column: auto; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; border-radius: var(--r-md); }
   .product-photo,
-  .product.is-wide .product-photo { aspect-ratio: auto; min-height: 100%; }
+  .product.is-wide .product-photo,
+  .product.is-tasting .product-photo { aspect-ratio: auto; min-height: 100%; }
   .product-body,
-  .product.is-wide .product-body { gap: 6px; padding: 14px 16px 16px; }
+  .product.is-wide .product-body,
+  .product.is-tasting .product-body { gap: 6px; padding: 14px 16px 16px; }
   .product-body .h3,
-  .product.is-wide .h3 { font-size: 1.05rem; }
+  .product.is-wide .h3,
+  .product.is-tasting .h3 { font-size: 1.05rem; }
   .product-body > p,
-  .product.is-wide .product-body > p { font-size: 0.9rem; line-height: 1.5; }
+  .product.is-wide .product-body > p,
+  .product.is-tasting .product-body > p { font-size: 0.9rem; line-height: 1.5; }
   .product-badge { top: 8px; left: 8px; right: 8px; padding: 4px 8px; font-size: 0.7rem; text-align: center; }
   .product-price { padding-top: 6px; }
   .product-price strong { font-size: 1.4rem; }
@@ -2297,6 +2306,41 @@ select.field:focus { background-color: var(--surface); }
   .shop-band-items a:hover,
   .product:hover { transform: none; box-shadow: none; }
   .product:hover .product-photo img { transform: none; }
+}
+
+/* Boite personnalisable avec la photo du chien */
+.product-badge.is-custom { left: auto; right: 14px; background: var(--caramel); color: var(--ink); }
+
+.product-custom {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--caramel-soft);
+}
+
+.product-custom p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.5; color: var(--ink); }
+.product-custom .link-arrow { font-size: 0.92rem; }
+
+.product-custom-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--caramel);
+  color: var(--ink);
+}
+
+.product-custom-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+@media (max-width: 640px) {
+  .product-badge.is-custom { top: auto; bottom: 8px; }
+  .product-custom { padding: 10px 12px; }
+  .product-custom-icon { display: none; }
+  .product-custom p { font-size: 0.88rem; }
 }
 
 /* Decoration de Noel au trait : elle pend du haut, sans jamais couvrir une photo */
