@@ -28,20 +28,26 @@
     window.addEventListener('resize', setHeaderHeight);
     window.addEventListener('scroll', () => { if (links.classList.contains('open')) setHeaderHeight(); }, { passive: true });
 
+    // Onglet "Menu" de la barre du bas (telephone) : il ouvre le meme menu complet.
+    const tabMenu = doc.querySelector('.tab-menu');
+
     // script.js bascule deja la classe .open au clic : on synchronise l'etat accessible ensuite.
     const sync = () => {
       const open = links.classList.contains('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (tabMenu) tabMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
       root.classList.toggle('nav-lock', open);
       if (open) setHeaderHeight();
     };
     toggle.addEventListener('click', () => setTimeout(sync, 0));
+    if (tabMenu) tabMenu.addEventListener('click', () => toggle.click());
     links.addEventListener('click', (e) => { if (e.target.closest('a')) setTimeout(sync, 0); });
     doc.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && links.classList.contains('open')) {
         links.classList.remove('open');
         sync();
-        toggle.focus();
+        const visibleToggle = toggle.offsetParent ? toggle : tabMenu;
+        if (visibleToggle) visibleToggle.focus();
       }
     });
     window.addEventListener('resize', () => {
@@ -372,7 +378,11 @@
         dogs.sort((a, b) => (STATUS_ORDER[a.status] ?? 3) - (STATUS_ORDER[b.status] ?? 3));
 
         const track = section.querySelector('.rail');
+        // Les photos de secours (affichees si l'API ne repond pas) laissent la place aux vrais chiens.
+        track.textContent = '';
         dogs.forEach((dog) => track.appendChild(makeDogTile(dog)));
+        track.scrollLeft = 0;
+        setTimeout(() => track.dispatchEvent(new Event('scroll')), 50);
 
         const waiting = dogs.filter((d) => d.status === 'adoption' || d.status === 'accueil').length;
         const countEl = section.querySelector('.rail-count');

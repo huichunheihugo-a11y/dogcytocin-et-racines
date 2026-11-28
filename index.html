@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="8avOfCpaTUDlVVN8iB3VgKnJD9o2aUSuIRznohsbOH0" />
 <title>Dogcytocin et Racines, Association de protection animale en Bretagne</title>
 <meta name="description" content="Une association de protection animale en Bretagne où sauvetage, nature et lien humain se retrouvent.">
@@ -20,7 +20,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="preload" as="image" href="images/chien-caresse.jpg" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {
@@ -91,21 +90,46 @@
   </div>
 </header>
 
+<nav class="tabbar" aria-label="Navigation rapide">
+  <a class="tab" href="index.html" aria-current="page"><span class="tab-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M9 20v-6h6v6'/></svg></span><span>Accueil</span></a>
+  <a class="tab" href="nos-chiens.html"><span class="tab-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span><span>Chiens</span></a>
+  <a class="tab is-don" href="nous-soutenir.html"><span class="tab-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-7.1-4.35-9.6-8.6C.6 8.4 3.1 5 6.6 5c2 0 3.5 1.2 5.4 3.4C13.9 6.2 15.4 5 17.4 5c3.5 0 6 3.4 4.2 7.4C19.1 16.65 12 21 12 21z'/></svg></span><span>Don</span></a>
+  <a class="tab" href="contact.html"><span class="tab-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z'/></svg></span><span>Contact</span></a>
+  <button class="tab tab-menu" type="button" aria-controls="nav-links" aria-expanded="false"><span class="tab-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M4 7h16M4 12h16M4 17h16'/></svg></span><span>Menu</span></button>
+</nav>
+
 <main id="contenu">
-<section class="hero" aria-labelledby="hero-title">
-  <img class="hero-img" src="images/chien-caresse.jpg" width="900" height="750" alt="Un chien se laisse caresser, la main d'une personne posée sur sa tête" fetchpriority="high">
-  <div class="wrap hero-inner">
-    <h1 class="hero-title" id="hero-title">
-      <span class="hero-kicker">Association de protection animale en Bretagne</span>
-      <span class="hero-quote">« Si j'attends d'être prête, certains d'entre eux ne seront plus là »</span>
-      <span class="hero-sign">La fondatrice de Dogcytocin et Racines</span>
-    </h1>
-    <div class="btn-row">
-      <a class="btn btn-kraft" href="nos-chiens.html">Voir les chiens à adopter</a>
-      <a class="btn btn-line-light" href="notre-histoire.html">Notre histoire</a>
+<section class="hero-dogs" id="rail-section" aria-labelledby="hero-title">
+  <div class="wrap hero-dogs-head">
+    <div class="hero-dogs-text">
+      <h1 class="hero-dogs-title" id="hero-title">
+        <span class="label">Association de protection animale en Bretagne</span>
+        <span class="hero-dogs-main">Ils attendent une famille</span>
+      </h1>
+      <figure class="hero-dogs-quote">
+        <blockquote>« Si j'attends d'être prête, certains d'entre eux ne seront plus là »</blockquote>
+        <figcaption>La fondatrice de Dogcytocin et Racines</figcaption>
+      </figure>
+    </div>
+    <div class="hero-dogs-side">
+      <p class="hero-count"><span class="live-dot" aria-hidden="true"></span><span class="rail-count">Des chiens sauvés de Roumanie, adoptables en France et en Belgique.</span></p>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="nos-chiens.html">Voir tous les chiens</a>
+        <a class="btn btn-line" href="nous-soutenir.html">Nous aider</a>
+      </div>
+      <div class="rail-nav">
+        <button class="rail-btn rail-prev" type="button" aria-label="Chiens précédents"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>
+        <button class="rail-btn rail-next" type="button" aria-label="Chiens suivants"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>
+      </div>
     </div>
   </div>
-  <p class="live-tag" hidden><span class="live-dot" aria-hidden="true"></span><span><b></b> <span class="live-label"></span></span></p>
+  <div class="rail rail-hero" data-rail tabindex="0" role="region" aria-label="Chiens de l'association, faites défiler">
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-assis.jpg" alt="Un chien assis sur la terre, attentif"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-fourriere.jpg" alt="Un chien derrière les barreaux de son box"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-attentif.jpg" alt="Un chien debout près d'un mur de parpaings" style="object-position: center 40%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-confiant.jpg" alt="Un chien détendu, allongé dans l'herbe" style="object-position: center 56%;"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+      <a class="dog-tile" href="nos-chiens.html"><span class="dog-tile-photo"><img src="images/chien-promenade.jpg" alt="Un chien en laisse sur un chemin de terre"></span><span class="dog-tile-body"><span class="dog-tile-name">Nos chiens</span><span class="dog-tile-meta">Découvrir leurs fiches</span><span class="dog-tile-more">Faire connaissance</span></span></a>
+  </div>
 </section>
 
 <nav class="quick" aria-label="Agir avec nous">
@@ -116,22 +140,6 @@
     <a class="quick-item is-don" href="nous-soutenir.html"><span class="quick-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-7.1-4.35-9.6-8.6C.6 8.4 3.1 5 6.6 5c2 0 3.5 1.2 5.4 3.4C13.9 6.2 15.4 5 17.4 5c3.5 0 6 3.4 4.2 7.4C19.1 16.65 12 21 12 21z'/></svg></span><span class="quick-text"><strong>Faire un don</strong><span>Aider à soigner les chiens</span></span><span class="quick-arrow" aria-hidden="true">→</span></a>
   </div>
 </nav>
-
-<section class="section rail-section" id="rail-section" aria-labelledby="rail-title" hidden>
-  <div class="wrap sec-head-row">
-    <div class="sec-head" data-reveal>
-      <p class="label">À adopter</p>
-      <h2 class="h2" id="rail-title">Ils attendent une famille</h2>
-      <p class="lead rail-count"></p>
-    </div>
-    <div class="rail-nav">
-      <button class="rail-btn rail-prev" type="button" aria-label="Chiens précédents"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>
-      <button class="rail-btn rail-next" type="button" aria-label="Chiens suivants"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>
-    </div>
-  </div>
-  <div class="rail" tabindex="0" role="region" aria-label="Chiens de l'association, faites défiler"></div>
-  <div class="wrap"><a class="btn btn-ink" href="nos-chiens.html">Voir tous les chiens</a></div>
-</section>
 
 <section class="section section-paper" aria-labelledby="mission-title">
   <div class="wrap">
