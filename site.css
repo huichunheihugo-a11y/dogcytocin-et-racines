@@ -2097,8 +2097,8 @@ select.field:focus { background-color: var(--surface); }
 .shop-band-name span { font-size: 0.86rem; font-weight: 600; color: var(--caramel-ink); }
 .shop-band-price { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
 
-.shop-band-photo { margin: 0; min-height: 320px; border-radius: var(--r-lg); overflow: hidden; background: var(--sand); }
-.shop-band-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
+.shop-band-photo { position: relative; margin: 0; min-height: 320px; border-radius: var(--r-lg); overflow: hidden; background: var(--sand); }
+.shop-band-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 
 @media (max-width: 960px) {
   .shop-band-inner.has-photo,
@@ -2151,6 +2151,7 @@ select.field:focus { background-color: var(--surface); }
 .shop-hero-lead { max-width: 34em; margin: 0 0 28px; font-size: clamp(1.05rem, 1.4vw, 1.18rem); line-height: 1.6; color: rgba(243, 236, 224, 0.86); }
 
 .shop-hero-photo {
+  position: relative;
   align-self: stretch;
   width: 100%;
   min-width: 0;
@@ -2161,7 +2162,7 @@ select.field:focus { background-color: var(--surface); }
   background: var(--sand);
 }
 
-.shop-hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.shop-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
 .shop-hero-art { display: grid; place-items: center; border-radius: var(--r-xl); background: var(--caramel-soft); }
 
 @media (max-width: 900px) {
@@ -2185,7 +2186,7 @@ select.field:focus { background-color: var(--surface); }
 .product:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
 .product-photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--sand); }
-.product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+.product-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
 .product:hover .product-photo img { transform: scale(1.04); }
 .product-photo.is-empty { display: grid; place-items: center; background: var(--caramel-soft); }
 
@@ -2216,19 +2217,8 @@ select.field:focus { background-color: var(--surface); }
 .product-price strong { font-size: 1.9rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
 .product-price span { font-size: 0.86rem; font-weight: 700; color: var(--caramel-ink); }
 
-/* La composition : grande carte sur deux colonnes */
-.product.is-wide { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.product.is-wide .product-photo { aspect-ratio: auto; min-height: 100%; }
-.product.is-wide .product-body { justify-content: center; padding: clamp(24px, 3vw, 40px); }
-.product.is-wide .h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
-.product.is-wide .product-body > p { font-size: 1.05rem; }
-
-/* L'assiette de degustation */
-.product.is-tasting { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); border-color: transparent; background: var(--caramel-soft); }
-.product.is-tasting .product-photo { aspect-ratio: auto; min-height: 260px; }
-.product.is-tasting .product-body { justify-content: center; padding: clamp(24px, 3vw, 40px); }
-.product.is-tasting .h3 { font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
-.product.is-tasting .product-body > p { max-width: 36em; font-size: 1.05rem; }
+/* L'assiette de degustation : meme format que les autres fiches, fond caramel clair */
+.product.is-tasting { border-color: transparent; background: var(--caramel-soft); }
 .product.is-tasting .product-body > p { color: var(--ink); }
 
 @media (max-width: 1000px) {
@@ -2238,34 +2228,17 @@ select.field:focus { background-color: var(--surface); }
 @media (max-width: 640px) {
   .products { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 
-  /* Sur telephone : cartes en ligne, photo a gauche */
-  .product,
-  .product.is-wide,
-  .product.is-tasting { grid-column: auto; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch; border-radius: var(--r-md); }
-  .product-photo,
-  .product.is-wide .product-photo,
-  .product.is-tasting .product-photo { aspect-ratio: auto; min-height: 100%; }
-  .product-body,
-  .product.is-wide .product-body,
-  .product.is-tasting .product-body { gap: 6px; padding: 14px 16px 16px; }
-  .product-body .h3,
-  .product.is-wide .h3,
-  .product.is-tasting .h3 { font-size: 1.05rem; }
-  .product-body > p,
-  .product.is-wide .product-body > p,
-  .product.is-tasting .product-body > p { font-size: 0.9rem; line-height: 1.5; }
-  .product-badge { top: 8px; left: 8px; right: 8px; padding: 4px 8px; font-size: 0.7rem; text-align: center; }
-  .product-price { padding-top: 6px; }
-  .product-price strong { font-size: 1.4rem; }
-  .product-price span { font-size: 0.8rem; }
+  /* Sur telephone : une fiche sous l'autre, photo en 4/3 */
+  .product-photo { aspect-ratio: 4 / 3; }
+  .product-body { padding: 18px 18px 20px; }
 }
 
 /* Boite a dons et commande a distance */
 .shop-more { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 24px); align-items: stretch; }
 .shop-more.has-photo { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1fr); }
 
-.donbox-photo { margin: 0; min-height: 320px; border-radius: var(--r-lg); overflow: hidden; background: var(--sand); }
-.donbox-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.donbox-photo { position: relative; margin: 0; min-height: 320px; border-radius: var(--r-lg); overflow: hidden; background: var(--sand); }
+.donbox-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
 
 .donbox,
 .stand-card {
@@ -2337,7 +2310,6 @@ select.field:focus { background-color: var(--surface); }
 .product-custom-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 @media (max-width: 640px) {
-  .product-badge.is-custom { top: auto; bottom: 8px; }
   .product-custom { padding: 10px 12px; }
   .product-custom-icon { display: none; }
   .product-custom p { font-size: 0.88rem; }
