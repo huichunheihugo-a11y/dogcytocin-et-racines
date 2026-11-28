@@ -48,7 +48,7 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 1180 && links.classList.contains('open')) {
+      if (window.innerWidth > 1300 && links.classList.contains('open')) {
         links.classList.remove('open');
         sync();
       }
@@ -497,6 +497,81 @@
       .catch(() => { /* pas de reseau : la section reste cachee */ });
   };
 
+  /* ---------- Boutique de Noel : quantites et message WhatsApp ---------- */
+
+  // Sans JavaScript, le bouton WhatsApp envoie un message simple ; avec, il liste les articles choisis.
+  const setupShop = () => {
+    const shop = doc.querySelector('[data-shop]');
+    if (!shop) return;
+    const send = shop.querySelector('[data-order-send]');
+    const lines = shop.querySelector('[data-order-lines]');
+    const empty = shop.querySelector('[data-order-empty]');
+    const sum = shop.querySelector('[data-order-sum]');
+    const total = shop.querySelector('[data-order-total]');
+    const asso = shop.querySelector('[data-order-asso]');
+    if (!send || !lines || !empty || !sum || !total || !asso) return;
+
+    const base = send.getAttribute('href').split('?')[0];
+    const euro = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')) + ' €';
+    const items = Array.from(shop.querySelectorAll('[data-product]')).map((el) => ({
+      el,
+      name: el.dataset.product,
+      price: Number(el.dataset.price),
+      asso: Number(el.dataset.asso),
+      qty: 0,
+      box: el.querySelector('.qty'),
+    })).filter((it) => it.box && it.price > 0);
+
+    const render = () => {
+      const chosen = items.filter((it) => it.qty > 0);
+      let sumPrice = 0;
+      let sumAsso = 0;
+      lines.textContent = '';
+      chosen.forEach((it) => {
+        sumPrice += it.qty * it.price;
+        sumAsso += it.qty * it.asso;
+        const li = doc.createElement('li');
+        const label = doc.createElement('span');
+        label.textContent = it.qty + ' × ' + it.name;
+        const amount = doc.createElement('span');
+        amount.textContent = euro(it.qty * it.price);
+        li.append(label, amount);
+        lines.append(li);
+      });
+      sumPrice = Math.round(sumPrice * 100) / 100;
+      sumAsso = Math.round(sumAsso * 100) / 100;
+      lines.hidden = !chosen.length;
+      sum.hidden = !chosen.length;
+      empty.hidden = !!chosen.length;
+      total.textContent = euro(sumPrice);
+      asso.textContent = 'dont ' + euro(sumAsso) + ' pour les chiens';
+
+      items.forEach((it) => {
+        it.box.querySelector('.qty-value').textContent = String(it.qty);
+        const minus = it.box.querySelector('[data-step="-1"]');
+        if (minus) minus.disabled = it.qty === 0;
+      });
+
+      const msg = chosen.length
+        ? 'Bonjour ! Je voudrais commander à la boutique de Noël :\n' +
+          chosen.map((it) => '- ' + it.qty + ' × ' + it.name + ' (' + euro(it.qty * it.price) + ')').join('\n') +
+          '\nTotal : ' + euro(sumPrice) + '\nMerci !'
+        : 'Bonjour ! Je voudrais commander à la boutique de Noël.';
+      send.setAttribute('href', base + '?text=' + encodeURIComponent(msg));
+    };
+
+    items.forEach((it) => {
+      it.box.hidden = false;
+      it.box.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-step]');
+        if (!btn || btn.disabled) return;
+        it.qty = Math.max(0, Math.min(50, it.qty + Number(btn.dataset.step)));
+        render();
+      });
+    });
+    render();
+  };
+
   /* ---------- Demarrage ---------- */
 
   const start = () => {
@@ -510,6 +585,7 @@
     });
     setupRail();
     setupNews();
+    setupShop();
     queueCheck();
   };
 
