@@ -2,120 +2,144 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
 <title>Page introuvable, Dogcytocin et Racines</title>
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Dogcytocin et Racines">
 <meta property="og:title" content="Page introuvable, Dogcytocin et Racines">
 <meta property="og:image" content="https://dogcytocin.fr/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1e12">
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="effects.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
 </head>
-<body class="paw-bg site-v2">
+<body class="page-404">
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <p>Association de protection animale à Plougonver, dans les Côtes-d'Armor</p>
+    <ul>
+      <li><a href="tel:+33659120271"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z'/></svg>+33 6 59 12 02 71</a></li>
+      <li><a href="mailto:dogcytocin@hotmail.com"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 6h18v12H3z'/><path d='M3 6l9 7 9-7'/></svg>dogcytocin@hotmail.com</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61591955473990" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/></svg>Facebook</a></li>
+    </ul>
+  </div>
+</div>
 
 <header class="site-header">
-  <div class="container">
-    <a href="index.html" class="logo">
-      <img src="images/logo.jpg" alt="Dogcytocin et Racines" class="logo-mark">
-      <span class="logo-text">
-        <span class="name">Dogcytocin et Racines</span>
-        <span class="tagline">Protéger. Combattre. Sauver.</span>
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Dogcytocin et Racines, retour à l'accueil">
+      <img src="images/logo.jpg" alt="" width="52" height="52">
+      <span class="brand-text">
+        <span class="brand-name">Dogcytocin et Racines</span>
+        <span class="brand-tag">Protéger. Combattre. Sauver.</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-label="Ouvrir le menu">☰</button>
-    <ul class="nav-links">
-      <li><a href="index.html">Accueil</a></li>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Menu</span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+      <li class="nav-home"><a href="index.html">Accueil</a></li>
       <li><a href="nos-chiens.html">Nos chiens</a></li>
       <li><a href="notre-histoire.html">Notre histoire</a></li>
       <li><a href="nos-actions.html">Nos actions</a></li>
       <li><a href="actualites.html">Actualités</a></li>
       <li><a href="nous-soutenir.html">Nous soutenir</a></li>
-    </ul>
-    <a href="nous-soutenir.html" class="nav-cta">Faire un don</a>
+      <li><a href="contact.html">Contact</a></li>
+        <li class="nav-extra">
+          <a class="btn btn-kraft" href="nous-soutenir.html">Faire un don</a>
+          <a href="tel:+33659120271">+33 6 59 12 02 71</a>
+          <a href="mailto:dogcytocin@hotmail.com">dogcytocin@hotmail.com</a>
+        </li>
+      </ul>
+    </nav>
+    <a class="btn btn-kraft header-cta" href="nous-soutenir.html">Faire un don</a>
   </div>
 </header>
 
-<div class="page-header" style="--ph-img: url('images/chien-assis.jpg'); --ph-pos: center 40%;">
-  <div class="container">
-    <span class="kicker">Erreur 404</span>
-    <h1>Cette page a pris la clé des champs</h1>
-    <p>Comme certains de nos chiens avant leur arrivée ici, elle ne s'est pas encore
-      trouvée. Le lien est peut-être cassé, ou la page n'existe plus.</p>
-    <div class="btn-row">
-      <a href="index.html" class="btn btn-secondary">Retour à l'accueil</a>
-      <a href="nos-chiens.html" class="btn btn-outline">Voir les chiens</a>
+<main id="contenu">
+<section class="page-hero">
+  <div class="wrap page-hero-grid">
+    <div class="page-hero-text">
+      <p class="label">Erreur 404</p>
+      <h1 class="h1">Cette page a pris la clé des champs</h1>
+      <p class="lead">Comme certains de nos chiens avant leur arrivée ici, elle ne s'est pas encore trouvée. Le lien est peut-être cassé, ou la page n'existe plus.</p>
+      <div class="btn-row" style="margin-top: 28px;"><a class="btn btn-ink" href="index.html">Retour à l'accueil</a><a class="btn btn-line" href="nos-chiens.html">Voir les chiens</a></div>
     </div>
-  </div>
-</div>
-
-<section class="hv2-section">
-  <div class="hv2-wrap">
-    <div class="hv2-head">
-      <h2 class="hv2-h2">Peut-être cherchiez-vous</h2>
-    </div>
-    <div class="hv2-quick-grid">
-      <a class="hv2-tile" href="nos-chiens.html">
-        <span class="hv2-tile-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span>
-        <span class="hv2-tile-title">Adopter un chien</span>
-        <span class="hv2-tile-text">Rencontrer ceux qui attendent une famille</span>
-      </a>
-      <a class="hv2-tile" href="famille-accueil.html">
-        <span class="hv2-tile-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M9 20v-6h6v6'/></svg></span>
-        <span class="hv2-tile-title">Devenir famille d'accueil</span>
-        <span class="hv2-tile-text">Accueillir un chien le temps qu'il trouve sa place</span>
-      </a>
-      <a class="hv2-tile" href="devenir-benevole.html">
-        <span class="hv2-tile-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><circle cx='9' cy='8' r='3'/><path d='M2.5 20c0-3.6 3.3-6.3 6.5-6.3s6.5 2.7 6.5 6.3'/><circle cx='17.5' cy='9' r='2.3'/><path d='M15.8 13.9c2.7.6 4.9 2.7 4.9 6.1'/></svg></span>
-        <span class="hv2-tile-title">Devenir bénévole</span>
-        <span class="hv2-tile-text">Se rendre utile, à son propre rythme</span>
-      </a>
-      <a class="hv2-tile is-primary" href="nous-soutenir.html">
-        <span class="hv2-tile-icon"><svg viewBox='0 0 24 24' aria-hidden="true"><path d='M12 21s-7.1-4.35-9.6-8.6C.6 8.4 3.1 5 6.6 5c2 0 3.5 1.2 5.4 3.4C13.9 6.2 15.4 5 17.4 5c3.5 0 6 3.4 4.2 7.4C19.1 16.65 12 21 12 21z'/></svg></span>
-        <span class="hv2-tile-title">Faire un don</span>
-        <span class="hv2-tile-text">Aider à soigner les chiens</span>
-      </a>
-    </div>
+    <div class="page-hero-photo"><img src="images/chien-assis.jpg" alt="" style="object-position: center 40%;" fetchpriority="high"></div>
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-logo"><img src="images/logo.jpg" alt="Dogcytocin et Racines">Dogcytocin et Racines</div>
-        <p class="footer-tagline">Protéger. Combattre. Sauver.</p>
-        <p>Association de protection animale en Bretagne</p>
-      </div>
-      <div class="footer-col">
-        <h4>Navigation</h4>
-        <nav class="footer-nav">
-          <a href="index.html">Accueil</a>
-          <a href="nos-chiens.html">Nos chiens</a>
-          <a href="notre-histoire.html">Notre histoire</a>
-          <a href="nos-actions.html">Nos actions</a>
-          <a href="actualites.html">Actualités</a>
-          <a href="nous-soutenir.html">Nous soutenir</a>
-        </nav>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <div class="footer-contact">
-          <a href="tel:+33659120271"><svg viewBox='0 0 24 24' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z'/></svg> +33 6 59 12 02 71</a>
-          <a href="https://wa.me/33659120271" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-5A8.5 8.5 0 1 1 21 11.5z'/></svg> WhatsApp</a>
-          <a href="mailto:dogcytocin@hotmail.com"><svg viewBox='0 0 24 24' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 6h18v12H3z'/><path d='M3 6l9 7 9-7'/></svg> dogcytocin@hotmail.com</a>
-          <a href="https://www.facebook.com/profile.php?id=61591955473990" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' fill='none' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/></svg> Facebook</a>
-        </div>
-      </div>
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="label">Par ici</p>
+      <h2 class="h2">Peut-être cherchiez-vous</h2>
     </div>
-    <div class="divider on-green"></div>
-    <p class="footer-credit">Site réalisé par Hugo H</p>
+  </div>
+  <nav class="quick" aria-label="Pages utiles">
+    <div class="wrap quick-grid">
+    <a class="quick-item" href="nos-chiens.html"><span class="quick-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span><span class="quick-text"><strong>Adopter un chien</strong><span>Rencontrer ceux qui attendent une famille</span></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+    <a class="quick-item" href="famille-accueil.html"><span class="quick-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10'/><path d='M9 20v-6h6v6'/></svg></span><span class="quick-text"><strong>Devenir famille d'accueil</strong><span>Accueillir un chien le temps qu'il trouve sa place</span></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+    <a class="quick-item" href="devenir-benevole.html"><span class="quick-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='9' cy='8' r='3'/><path d='M2.5 20c0-3.6 3.3-6.3 6.5-6.3s6.5 2.7 6.5 6.3'/><circle cx='17.5' cy='9' r='2.3'/><path d='M15.8 13.9c2.7.6 4.9 2.7 4.9 6.1'/></svg></span><span class="quick-text"><strong>Devenir bénévole</strong><span>Se rendre utile, à son propre rythme</span></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+    <a class="quick-item is-don" href="nous-soutenir.html"><span class="quick-icon"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-7.1-4.35-9.6-8.6C.6 8.4 3.1 5 6.6 5c2 0 3.5 1.2 5.4 3.4C13.9 6.2 15.4 5 17.4 5c3.5 0 6 3.4 4.2 7.4C19.1 16.65 12 21 12 21z'/></svg></span><span class="quick-text"><strong>Faire un don</strong><span>Aider à soigner les chiens</span></span><span class="quick-arrow" aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="footer-brand"><img src="images/logo.jpg" alt="" width="52" height="52"><span class="brand-name">Dogcytocin et Racines</span></div>
+      <p class="footer-tag">Protéger. Combattre. Sauver.</p>
+      <p>Association de protection animale en Bretagne.<br>1 Tachen Rignou, 22810 Plougonver.</p>
+    </div>
+    <div>
+      <p class="footer-title">Découvrir</p>
+      <ul class="footer-list">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="nos-chiens.html">Nos chiens</a></li>
+        <li><a href="notre-histoire.html">Notre histoire</a></li>
+        <li><a href="nos-actions.html">Nos actions</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">S'engager</p>
+      <ul class="footer-list">
+        <li><a href="nos-chiens.html">Adopter un chien</a></li>
+        <li><a href="famille-accueil.html">Devenir famille d'accueil</a></li>
+        <li><a href="devenir-benevole.html">Devenir bénévole</a></li>
+        <li><a href="nous-soutenir.html">Nous soutenir</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-title">Contact</p>
+      <ul class="footer-list">
+        <li><a href="tel:+33659120271"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z'/></svg>+33 6 59 12 02 71</a></li>
+        <li><a href="https://wa.me/33659120271" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-5A8.5 8.5 0 1 1 21 11.5z'/></svg>WhatsApp</a></li>
+        <li><a href="mailto:dogcytocin@hotmail.com"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 6h18v12H3z'/><path d='M3 6l9 7 9-7'/></svg>dogcytocin@hotmail.com</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61591955473990" target="_blank" rel="noopener"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/></svg>Facebook</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span data-year>2026</span> Dogcytocin et Racines</p>
+    <p>Site réalisé par Hugo H</p>
   </div>
 </footer>
 
 <script src="script.js"></script>
-<script src="effects.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
