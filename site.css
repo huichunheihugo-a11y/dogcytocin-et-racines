@@ -2298,3 +2298,27 @@ select.field:focus { background-color: var(--surface); }
   .product:hover { transform: none; box-shadow: none; }
   .product:hover .product-photo img { transform: none; }
 }
+
+/* Decoration de Noel au trait : elle pend du haut, sans jamais couvrir une photo */
+.xmas-deco { display: block; pointer-events: none; overflow: hidden; }
+.xmas-deco svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+
+.xd-hero { height: clamp(96px, 15vw, 200px); }
+
+.shop-band { position: relative; overflow: hidden; padding-top: 0; }
+.xd-band { height: clamp(84px, 14vw, 170px); margin-bottom: clamp(8px, 1.4vw, 18px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .xd-swing { animation: xd-swing 5.5s ease-in-out infinite alternate; }
+  .xd-s1 { animation-duration: 6.8s; animation-delay: -2.2s; }
+  .xd-s2 { animation-duration: 4.6s; animation-delay: -1.1s; }
+}
+
+@keyframes xd-swing {
+  from { transform: rotate(-2.6deg); }
+  to { transform: rotate(2.6deg); }
+}
+
+@media print {
+  .xmas-deco { display: none; }
+}
