@@ -28,26 +28,23 @@
     window.addEventListener('resize', setHeaderHeight);
     window.addEventListener('scroll', () => { if (links.classList.contains('open')) setHeaderHeight(); }, { passive: true });
 
-    // Onglet "Menu" de la barre du bas (telephone) : il ouvre le meme menu complet.
-    const tabMenu = doc.querySelector('.tab-menu');
+    const label = toggle.querySelector('.nav-toggle-label');
 
     // script.js bascule deja la classe .open au clic : on synchronise l'etat accessible ensuite.
     const sync = () => {
       const open = links.classList.contains('open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (tabMenu) tabMenu.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (label) label.textContent = open ? 'Fermer' : 'Menu';
       root.classList.toggle('nav-lock', open);
       if (open) setHeaderHeight();
     };
     toggle.addEventListener('click', () => setTimeout(sync, 0));
-    if (tabMenu) tabMenu.addEventListener('click', () => toggle.click());
     links.addEventListener('click', (e) => { if (e.target.closest('a')) setTimeout(sync, 0); });
     doc.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && links.classList.contains('open')) {
         links.classList.remove('open');
         sync();
-        const visibleToggle = toggle.offsetParent ? toggle : tabMenu;
-        if (visibleToggle) visibleToggle.focus();
+        toggle.focus();
       }
     });
     window.addEventListener('resize', () => {
