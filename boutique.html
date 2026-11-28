@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boutique de Noël, Dogcytocin et Racines</title>
-<meta name="description" content="Boîtes de palets « Dogcytocin » et galettes fines de Bretagne : une partie de chaque achat revient à l'association. Commande par WhatsApp ou par téléphone.">
+<meta name="description" content="Retrouvez Dogcytocin et Racines au marché de Noël : palets, galettes, compositions et petits cadeaux. Une partie de chaque vente est reversée à l'association.">
 <link rel="canonical" href="https://dogcytocin.fr/boutique">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Dogcytocin et Racines">
 <meta property="og:title" content="Boutique de Noël, Dogcytocin et Racines">
-<meta property="og:description" content="Boîtes de palets « Dogcytocin » et galettes fines de Bretagne : une partie de chaque achat revient à l'association. Commande par WhatsApp ou par téléphone.">
+<meta property="og:description" content="Retrouvez Dogcytocin et Racines au marché de Noël : palets, galettes, compositions et petits cadeaux. Une partie de chaque vente est reversée à l'association.">
 <meta property="og:image" content="https://dogcytocin.fr/images/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -76,107 +76,139 @@
 </header>
 
 <main id="contenu">
-<section class="page-hero">
-  <div class="wrap page-hero-grid">
-    <div class="page-hero-text">
+<section class="shop-hero" aria-labelledby="shop-hero-title">
+  <div class="wrap shop-hero-grid">
+    <div class="shop-hero-main">
+      <span class="bento-paw"><svg viewBox='0 0 24 24' aria-hidden='true' fill='currentColor'><ellipse cx='12' cy='16.2' rx='5' ry='4'/><ellipse cx='5' cy='9' rx='2' ry='2.6' transform='rotate(-20 5 9)'/><ellipse cx='9.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='14.5' cy='5.3' rx='2.1' ry='2.7'/><ellipse cx='19' cy='9' rx='2' ry='2.6' transform='rotate(20 19 9)'/></svg></span>
       <nav class="crumbs" aria-label="Fil d'Ariane"><ol><li><a href="index.html">Accueil</a></li><li aria-current="page">Boutique de Noël</li></ol></nav>
       <p class="label">Noël 2026</p>
-      <h1 class="h1">La boutique de Noël</h1>
-      <p class="lead">Des palets et des galettes de Bretagne, dans nos boîtes « Dogcytocin ». Une partie de chaque achat revient directement à l'association, pour offrir un joli Noël aux chiens.</p>
+      <h1 class="shop-hero-title" id="shop-hero-title">Retrouvez-nous au marché de Noël</h1>
+      <p class="shop-hero-lead">Cette année, l'association tient un stand au marché de Noël. Plusieurs articles à offrir ou à s'offrir, et sur chaque vente, une partie est reversée à l'association pour les chiens.</p>
+      <div class="btn-row">
+        <a class="btn btn-kraft" href="#articles">Voir les articles</a>
+        <a class="btn btn-line-light" href="#boite-a-dons">La boîte à dons</a>
+      </div>
     </div>
-    <div class="page-hero-photo"><img src="images/chien-jouet.jpg" alt="" style="object-position: center 62%;" fetchpriority="high"></div>
+    <figure class="shop-hero-photo"><img src="images/boutique-stand.jpg" alt="Le stand de Noël de l'association : les boîtes de palets, les galettes, la boîte à dons et l'équipe" fetchpriority="high"></figure>
   </div>
 </section>
 
-<section class="section" aria-labelledby="produits-title">
+<section class="section" id="articles" aria-labelledby="articles-title">
   <div class="wrap">
     <div class="sec-head" data-reveal>
-      <p class="label">Nos articles</p>
-      <h2 class="h2" id="produits-title">Des douceurs qui aident les chiens</h2>
-      <p class="lead">Choisissez vos quantités, puis envoyez votre commande par WhatsApp ou appelez-nous. On vous répond pour convenir du paiement et de la remise.</p>
+      <p class="label">Sur le stand</p>
+      <h2 class="h2" id="articles-title">Des cadeaux qui aident les chiens</h2>
+      <p class="lead">Des douceurs de Bretagne et de petits cadeaux pour les amoureux des chiens. Une partie de chaque vente est reversée à l'association.</p>
     </div>
-    <div class="shop-layout" data-shop>
-      <div class="products">
-      <article class="product" id="produit-palets" data-product="Boîte de palets « Dogcytocin »" data-price="8" data-asso="2" data-reveal>
-        <div class="product-photo is-empty"><span class="art-tin" aria-hidden="true"><span>Dogcytocin</span></span><span class="product-badge">2 € pour l'asso</span></div>
+    <div class="products">
+      <article class="product is-wide" id="produit-composition" data-reveal>
+        <div class="product-photo"><img src="images/boutique-composition.jpg" alt="Des compositions gourmandes : une boîte de palets et des terrines, emballées avec un ruban" loading="lazy" style="object-position: center 35%;"><span class="product-badge">Cadeau tout prêt</span></div>
+        <div class="product-body">
+          <h3 class="h3">Composition gourmande</h3>
+          <p>Le cadeau tout prêt : une boîte de palets de Bretagne et des terrines, emballées avec un joli ruban. Il ne reste plus qu'à la glisser sous le sapin.</p>
+          <p class="product-price"><strong>18 €</strong><span>Une partie reversée à l'association</span></p>
+        </div>
+      </article>
+      <article class="product" id="produit-palets" data-reveal>
+        <div class="product-photo"><img src="images/boutique-palets.jpg" alt="Les boîtes de palets « Dogcytocin », illustrées de chiens en bonnet de Noël" loading="lazy" style="object-position: center 58%;"><span class="product-badge">2 € reversés</span></div>
         <div class="product-body">
           <h3 class="h3">Boîte de palets « Dogcytocin »</h3>
-          <p>Des palets de Bretagne dans une jolie boîte en métal illustrée pour Noël, avec nos chiens. À offrir, puis à garder.</p>
-          <div class="product-foot">
-            <p class="product-price"><strong>8 €</strong><span>dont 2 € reversés à l'association</span></p>
-            <div class="qty" role="group" aria-label="Quantité : Boîte de palets" hidden>
-              <button class="qty-btn" type="button" data-step="-1" aria-label="Retirer : Boîte de palets"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14'/></svg></button>
-              <output class="qty-value" aria-live="polite">0</output>
-              <button class="qty-btn" type="button" data-step="1" aria-label="Ajouter : Boîte de palets"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 5v14M5 12h14'/></svg></button>
-            </div>
-          </div>
+          <p>Des palets de Bretagne dans notre boîte en métal, illustrée de chiens en bonnet de Noël. On la vide avec gourmandise, puis on la garde pour toujours.</p>
+          <p class="product-price"><strong>8 €</strong><span>dont 2 € reversés à l'association</span></p>
         </div>
       </article>
-      <article class="product" id="produit-galettes" data-product="Étui de galettes fines" data-price="3" data-asso="0.5" data-reveal>
-        <div class="product-photo is-empty"><span class="art-sleeve" aria-hidden="true"><i></i><i></i><i></i><span>Galettes fines</span></span><span class="product-badge">0,50 € pour l'asso</span></div>
+      <article class="product" id="produit-galettes" data-reveal>
+        <div class="product-photo"><img src="images/boutique-galettes-etuis.jpg" alt="Des étuis de galettes de Bretagne empilés sur le stand" loading="lazy" style="object-position: center 45%;"><span class="product-badge">0,50 € reversés</span></div>
         <div class="product-body">
           <h3 class="h3">Étui de galettes fines</h3>
-          <p>Des galettes fines de Bretagne, en étui. Le petit cadeau parfait, ou une douceur pour le goûter.</p>
-          <div class="product-foot">
-            <p class="product-price"><strong>3 €</strong><span>dont 0,50 € reversés à l'association</span></p>
-            <div class="qty" role="group" aria-label="Quantité : Étui de galettes" hidden>
-              <button class="qty-btn" type="button" data-step="-1" aria-label="Retirer : Étui de galettes"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14'/></svg></button>
-              <output class="qty-value" aria-live="polite">0</output>
-              <button class="qty-btn" type="button" data-step="1" aria-label="Ajouter : Étui de galettes"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 5v14M5 12h14'/></svg></button>
-            </div>
-          </div>
+          <p>Fines, dorées et croustillantes : le petit plaisir à glisser dans un sac, sous le sapin, ou à partager au goûter.</p>
+          <p class="product-price"><strong>3 €</strong><span>dont 0,50 € reversés à l'association</span></p>
         </div>
       </article>
-      </div>
-      <aside class="order" aria-labelledby="order-title" data-reveal>
-        <h3 class="h3" id="order-title">Votre commande</h3>
-        <ul class="order-lines" data-order-lines hidden></ul>
-        <p class="order-empty" data-order-empty>Ajoutez un article avec le bouton +, ou écrivez-nous directement.</p>
-        <div class="order-sum" data-order-sum hidden>
-          <p class="order-total"><span>Total</span><strong data-order-total>0 €</strong></p>
-          <p class="order-asso" data-order-asso></p>
+      <article class="product" id="produit-dessin" data-reveal>
+        <div class="product-photo"><img src="images/boutique-dessin.jpg" alt="Un dessin de chien avec une guirlande lumineuse, dans un cadre noir" loading="lazy" style="object-position: center 45%;"></div>
+        <div class="product-body">
+          <h3 class="h3">Dessin de chien encadré</h3>
+          <p>Un adorable chien de Noël avec sa guirlande lumineuse, dans un cadre noir prêt à poser. Un petit cadeau qui a du cœur.</p>
+          <p class="product-price"><strong>6 €</strong><span>Une partie reversée à l'association</span></p>
         </div>
-        <div class="order-actions">
-          <a class="btn btn-kraft" href="https://wa.me/33659120271?text=Bonjour%20!%20Je%20voudrais%20commander%20%C3%A0%20la%20boutique%20de%20No%C3%ABl." target="_blank" rel="noopener" data-order-send><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M21 11.5a8.4 8.4 0 0 1-8.9 8.4 8.5 8.5 0 0 1-4-1L3 20l1.1-5A8.5 8.5 0 1 1 21 11.5z'/></svg>Commander sur WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
-          <a class="btn btn-line-light" href="tel:+33659120271"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z'/></svg>Appeler</a>
+      </article>
+      <article class="product" id="produit-plaid" data-reveal>
+        <div class="product-photo"><img src="images/boutique-plaid.jpg" alt="Un plaid bleu à motifs blancs, plié sur le stand" loading="lazy" style="object-position: center 30%;"></div>
+        <div class="product-body">
+          <h3 class="h3">Plaid</h3>
+          <p>Bleu, tout doux et bien chaud : pour les soirées d'hiver sur le canapé… ou dans le panier de votre chien.</p>
+          <p class="product-price"><strong>10 €</strong><span>Une partie reversée à l'association</span></p>
         </div>
-        <p class="order-note">Le paiement et la remise se font directement avec nous.</p>
-      </aside>
+      </article>
+      <article class="product" id="produit-serviettes" data-reveal>
+        <div class="product-photo"><img src="images/boutique-serviettes.jpg" alt="Un paquet de serviettes décorées de boules de Noël" loading="lazy" style="object-position: center 30%;"></div>
+        <div class="product-body">
+          <h3 class="h3">Serviettes de Noël</h3>
+          <p>Un paquet de serviettes décorées de boules de Noël, pour une table de fête réussie.</p>
+          <p class="product-price"><strong>4 €</strong><span>Une partie reversée à l'association</span></p>
+        </div>
+      </article>
+      <article class="product" id="produit-chaussettes" data-reveal>
+        <div class="product-photo"><img src="images/boutique-chaussettes.jpg" alt="Des chaussettes rayées rouge et vert" loading="lazy" style="object-position: center 40%;"></div>
+        <div class="product-body">
+          <h3 class="h3">Chaussettes de Noël</h3>
+          <p>Rayées rouge et vert, pour avoir l'esprit de Noël jusqu'au bout des pieds.</p>
+          <p class="product-price"><strong>3 €</strong><span>Une partie reversée à l'association</span></p>
+        </div>
+      </article>
+      <article class="product is-tasting" data-reveal>
+        <div class="product-photo"><img src="images/boutique-degustation.jpg" alt="Une assiette de palets et de galettes, avec l'ardoise « Servez-vous »" loading="lazy" style="object-position: center 40%;"><span class="product-badge">Offert</span></div>
+        <div class="product-body">
+          <h3 class="h3">Servez-vous !</h3>
+          <p>Sur le stand, une assiette de palets et de galettes vous attend. Goûtez avant de choisir : c'est offert, et c'est souvent comme ça que tout commence.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section section-paper" aria-labelledby="donbox-title">
-  <div class="wrap shop-more">
+<section class="section rail-section" aria-labelledby="stand-title">
+  <div class="wrap sec-head-row">
+    <div class="sec-head" data-reveal>
+      <p class="label">En photos</p>
+      <h2 class="h2" id="stand-title">Notre stand de Noël</h2>
+      <p class="lead">Touchez une photo pour l'agrandir.</p>
+    </div>
+    <div class="rail-nav">
+      <button class="rail-btn rail-prev" type="button" aria-label="Photos précédentes"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M15 5l-7 7 7 7'/></svg></button>
+      <button class="rail-btn rail-next" type="button" aria-label="Photos suivantes"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M9 5l7 7-7 7'/></svg></button>
+    </div>
+  </div>
+  <div class="rail" data-rail data-gallery tabindex="0" role="region" aria-label="Photos du stand de Noël, faites défiler">
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/boutique-stand.jpg" alt="Le stand de Noël de l'association et son équipe" loading="lazy"></span><figcaption>Notre stand</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/boutique-table.jpg" alt="La table du stand : les compositions gourmandes, les boîtes de palets et la nappe Dogcytocin" loading="lazy"></span><figcaption>Les compositions et les boîtes</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/boutique-ardoise.jpg" alt="L'ardoise « Help, adopt us » posée sur les boîtes de palets" loading="lazy"></span><figcaption>Help, adopt us</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/boutique-palets.jpg" alt="Les boîtes de palets « Dogcytocin » et l'ardoise des prix" loading="lazy"></span><figcaption>Les boîtes « Dogcytocin »</figcaption></figure>
+    <figure class="photo-tile"><span class="photo-tile-img"><img src="images/boutique-galettes.jpg" alt="Les étuis de galettes et un dessin de chien encadré" loading="lazy"></span><figcaption>Galettes et dessins encadrés</figcaption></figure>
+  </div>
+</section>
+
+<section class="section section-paper" id="boite-a-dons" aria-labelledby="donbox-title">
+  <div class="wrap shop-more has-photo">
+    <figure class="donbox-photo" data-reveal><img src="images/boutique-boite-dons.jpg" alt="La boîte à dons verte du stand : « Give a little, help a lot, donnez un peu, aidez beaucoup »" loading="lazy"></figure>
     <div class="donbox" data-reveal>
-      <p class="label">Sur nos stands</p>
+      <p class="label">Sur le stand</p>
       <h2 class="h2" id="donbox-title">La boîte à dons</h2>
       <p class="donbox-quote">« Donnez un peu, aidez beaucoup. »</p>
-      <p>Sur nos stands de Noël, une boîte à dons attend vos pièces. Elle nous aide à offrir un joli Noël aux chiens : nourriture, soins, couvertures.</p>
-      <p>Pas de stand près de chez vous ? Vous pouvez aussi donner en ligne.</p>
+      <p>Sur notre stand, une boîte à dons attend vos pièces. Elle nous aide à offrir un joli Noël aux chiens.</p>
+      <p>Pas de marché près de chez vous ? Vous pouvez aussi donner en ligne.</p>
       <div class="btn-row"><a class="btn btn-ink" href="https://gofund.me/208f81762" target="_blank" rel="noopener">Faire un don en ligne<span class="sr-only"> (nouvel onglet)</span></a></div>
     </div>
     <div class="stand-card" data-reveal>
       <span class="icon-ring"><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z'/><circle cx='12' cy='10' r='2.5'/></svg></span>
-      <h2 class="h3">Venir nous voir</h2>
-      <p>Retrouvez les boîtes, les galettes et d'autres petites surprises sur nos stands de Noël. Pour savoir où nous trouver, écrivez-nous ou suivez notre page Facebook.</p>
+      <h2 class="h3">Vous ne pouvez pas venir ?</h2>
+      <p>Écrivez-nous pour réserver un article, on s'arrange ensemble pour le paiement et la remise. Pour connaître le lieu et les horaires du marché, suivez notre page Facebook.</p>
       <div class="btn-row">
+        <a class="btn btn-kraft" href="https://wa.me/33659120271?text=Bonjour%20!%20Je%20voudrais%20r%C3%A9server%20un%20article%20de%20la%20boutique%20de%20No%C3%ABl." target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
+        <a class="btn btn-line" href="tel:+33659120271">Appeler</a>
         <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=61591955473990" target="_blank" rel="noopener">Facebook<span class="sr-only"> (nouvel onglet)</span></a>
-        <a class="btn btn-line" href="contact.html">Contact</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="cta-band on-olive">
-  <div class="wrap">
-    <div data-reveal>
-      <h2 class="h2">Une question sur la boutique ?</h2>
-      <p>Une quantité, un cadeau à préparer, un stand à venir : écrivez-nous, on répond à chaque message.</p>
-    </div>
-    <div class="btn-row" data-reveal>
-      <a class="btn btn-ink" href="https://wa.me/33659120271" target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
-      <a class="btn btn-line-light" href="contact.html">Contact</a>
     </div>
   </div>
 </section>
